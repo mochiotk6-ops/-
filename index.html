@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#090d18">
+<title>IMPACT DRIVE — Pachinko Simulator</title>
+<style>
+:root{--bg:#080c16;--panel:#111a2a;--line:#34445d;--cyan:#54e8ff;--red:#ff4b55;--gold:#ffd36b;--muted:#9aa9bf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#24344e 0,#0a1020 48%,#05070d 100%);color:#f5f7fb;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;min-height:100vh;padding:12px}
+.app{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 10px}.brand{font-weight:900;letter-spacing:.16em;font-size:14px;color:#d9e7f7}.brand span{color:var(--cyan)}.badge{font-size:10px;color:#9eb2ca;border:1px solid #42536b;border-radius:20px;padding:5px 9px}
+.machine{border:1px solid #536783;border-radius:22px;padding:10px;background:linear-gradient(145deg,#26364d,#101827 35%,#070b13 90%);box-shadow:0 18px 50px #000a,inset 0 1px #ffffff35}
+.frame{border:2px solid #6c7e98;border-radius:16px;padding:8px;background:linear-gradient(135deg,#182943,#080e1a);box-shadow:inset 0 0 20px #000}
+.lcd{height:310px;border-radius:11px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#294e68 0,#10263b 35%,#07111f 75%);border:1px solid #7290a7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;isolation:isolate}
+.lcd:before{content:"";position:absolute;inset:-30%;background:repeating-linear-gradient(115deg,transparent 0 30px,#ffffff08 31px 32px);transform:rotate(-8deg);z-index:-1}
+.lcd:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#0002 50%);background-size:100% 4px;pointer-events:none;opacity:.45}
+.lcd .eyebrow{font-size:10px;letter-spacing:.32em;color:#a9eaff;margin-bottom:10px}.lcd h1{font-size:clamp(27px,7vw,47px);line-height:1.1;margin:0 0 10px;font-weight:1000;letter-spacing:.05em;text-shadow:0 0 18px #54e8ff88}.lcd p{margin:0;color:#d7e8f5;font-size:14px;line-height:1.6;max-width:90%}
+.lcd .sub{margin-top:15px;border:1px solid #6bc8e8a0;padding:6px 14px;border-radius:4px;font-size:11px;letter-spacing:.12em;color:#d8f7ff;background:#07182799}
+.lcd.normal{background:radial-gradient(ellipse at 50% 55%,#29546b 0,#10263b 38%,#07111f 78%)}
+.lcd.hot{background:radial-gradient(ellipse at 50% 55%,#852b36 0,#421a2b 40%,#100d1b 85%);animation:pulse .8s infinite alternate}
+.lcd.gold{background:radial-gradient(ellipse at 50% 55%,#98712a 0,#44331d 42%,#100e16 85%);animation:pulse .65s infinite alternate}
+.lcd.jackpot{background:radial-gradient(ellipse at 50% 55%,#2e8191 0,#16465d 40%,#081323 85%);animation:pulse .5s infinite alternate}
+.lcd .flash{position:absolute;inset:0;border:5px solid #ffffff00;pointer-events:none}
+@keyframes pulse{from{filter:brightness(.9)}to{filter:brightness(1.35)}}
+.statusbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:9px 0}
+.stat{background:#080e19;border:1px solid #34465f;border-radius:8px;padding:7px 4px;text-align:center}.stat small{display:block;color:#8fa4bd;font-size:9px;letter-spacing:.08em}.stat strong{display:block;font-size:18px;margin-top:2px;font-variant-numeric:tabular-nums}
+.lamps{display:flex;justify-content:center;gap:8px;padding:7px}.lamp{width:9px;height:9px;border-radius:50%;background:#26394e;box-shadow:0 0 0 2px #07101d}.lamp.on{background:var(--cyan);box-shadow:0 0 12px var(--cyan)}.lamp.red.on{background:var(--red);box-shadow:0 0 12px var(--red)}.lamp.gold.on{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+button,select{font:inherit}button{border:1px solid #60738d;color:#f7fbff;background:linear-gradient(#344a64,#18263a);border-radius:10px;padding:12px 10px;font-weight:800;cursor:pointer;box-shadow:inset 0 1px #ffffff22;touch-action:manipulation}button:active{transform:translateY(1px);filter:brightness(1.2)}button.primary{grid-column:1/-1;background:linear-gradient(#1e9eb6,#07546d);border-color:#66eaff;font-size:17px;padding:15px;box-shadow:0 0 20px #28cbe833,inset 0 1px #ffffff55}button.auto.active{background:linear-gradient(#b43d4b,#561d2a);border-color:#ff7780}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.card{background:linear-gradient(145deg,#172338,#0b111d);border:1px solid #354760;border-radius:13px;padding:12px}.card h2{font-size:12px;letter-spacing:.12em;color:#b7cbe0;margin:0 0 9px}.card p{font-size:11px;color:#93a6bd;margin:7px 0 0;line-height:1.5}
+select{width:100%;background:#0b1422;color:#edf6ff;border:1px solid #405571;border-radius:8px;padding:9px;margin:3px 0 8px;font-size:12px}
+.check{display:flex;align-items:center;gap:7px;font-size:11px;color:#c2d0df;margin:8px 0}.check input{accent-color:#39cce7}
+.history{margin-top:12px}.history-list{max-height:150px;overflow:auto;font-size:11px;color:#b8c8d9}.row{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff12;padding:6px 2px;gap:8px}.tag{color:var(--gold);font-weight:800}.foot{text-align:center;color:#71839a;font-size:10px;padding:14px 5px 5px;line-height:1.6}
+@media(max-width:420px){body{padding:7px}.lcd{height:280px}.stat strong{font-size:16px}.card{padding:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><div class="brand">IMPACT <span>DRIVE</span> / SIMULATOR</div><div class="badge">PERSONAL PLAY MODE</div></div>
+ <div class="machine"><div class="frame">
+  <div id="lcd" class="lcd normal">
+   <div class="eyebrow" id="eyebrow">SYSTEM READY</div><h1 id="headline">IMPACT<br>START</h1>
+   <p id="message">ハンドルを回して、演出を楽しもう。<br>中央のボタンで1回転。</p>
+   <div class="sub" id="subline">1 / 319.7　NORMAL MODE</div><div class="flash"></div>
+  </div>
+  <div class="statusbar">
+   <div class="stat"><small>総回転数</small><strong id="spins">0</strong></div>
+   <div class="stat"><small>大当り回数</small><strong id="hits">0</strong></div>
+   <div class="stat"><small>獲得出玉</small><strong id="balls">0</strong></div>
+   <div class="stat"><small>連チャン</small><strong id="streak">0</strong></div>
+  </div>
+  <div class="lamps"><i class="lamp" id="l1"></i><i class="lamp red" id="l2"></i><i class="lamp gold" id="l3"></i><i class="lamp" id="l4"></i><i class="lamp red" id="l5"></i></div>
+  <div class="controls">
+   <button class="primary" id="spin">▶　ハンドルを回す（1回転）</button>
+   <button id="auto" class="auto">AUTO PLAY：OFF</button><button id="reset">初期化</button>
+  </div>
+ </div></div>
+ <div class="lower">
+  <section class="card"><h2>MODE SELECT</h2>
+   <select id="mode"><option value="normal">通常時：ノーマルモード</option><option value="shinji">ST：シンジモード</option><option value="kaworu">ST：カヲルモード</option><option value="asuka">ST：アスカモード</option><option value="rei">ST：レイモード</option></select>
+   <p id="modeInfo">通常時の演出バランスを楽しめます。大当り後のST中は選択したモードで演出します。</p>
+  </section>
+  <section class="card"><h2>CUSTOMIZE</h2>
+   <label class="check"><input type="checkbox" id="vibe" checked> レバー振動演出</label>
+   <label class="check"><input type="checkbox" id="pre" checked> 先読み演出 ON</label>
+   <label class="check"><input type="checkbox" id="simple"> シンプル演出モード</label>
+   <p>演出の出現バランスはシミュレーター用の独自設定です。</p>
+  </section>
+ </div>
+ <section class="card history"><h2>PLAY HISTORY</h2><div class="history-list" id="history"><div class="row"><span>まだ履歴はありません</span><span>—</span></div></div></section>
+ <div class="foot">※個人制作の非公式シミュレーターです。実機の演出・信頼度・出玉を完全再現するものではありません。<br>確率は公表スペックを参考にしたシミュレーション値です。</div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let spins=0,hits=0,balls=0,streak=0,maxStreak=0,modeState='normal',selectedMode='shinji',remaining=0,autoTimer=null,history=[];
+const normalRate=1/319.7,stRate=1/99.4;
+const modes={shinji:['シンジモード','バランス型。多彩な演出が発生。'],kaworu:['カヲルモード','プレミアム演出を中心に告知。'],asuka:['アスカモード','一発告知系の演出が発生しやすい。'],rei:['レイモード','先読み・警告系の演出を重視。']};
+function setLCD(kind,eyebrow,title,msg,sub){$('lcd').className='lcd '+kind;$('eyebrow').textContent=eyebrow;$('headline').innerHTML=title;$('message').innerHTML=msg;$('subline').textContent=sub;lamps(kind)}
+function lamps(kind){for(let i=1;i<=5;i++)$('l'+i).classList.toggle('on',kind==='hot'||kind==='gold'||kind==='jackpot'||(kind==='normal'&&i===1))}
+function update(){ $('spins').textContent=spins;$('hits').textContent=hits;$('balls').textContent=balls.toLocaleString();$('streak').textContent=streak;$('mode').value=modeState==='normal'?'normal':selectedMode;}
+function addHistory(text,result){history.unshift({text,result});history=history.slice(0,18);$('history').innerHTML=history.map(x=>`<div class="row"><span>${x.text}</span><span class="tag">${x.result}</span></div>`).join('')}
+function currentRate(){return modeState==='st'?'1 / 99.4':'1 / 319.7'}
+function choose(arr){let n=Math.random(),sum=0;for(const a of arr){sum+=a[0];if(n<sum)return a[1]}return arr[arr.length-1][1]}
+function normalEffect(hit){
+ let simple=$('simple').checked;
+ if(hit){return choose([[.12,'gold'],[.42,'hot'],[.46,'normal']])}
+ if(simple)return choose([[.1,'gold'],[.22,'hot'],[.68,'normal']]);
+ return choose([[.025,'gold'],[.09,'hot'],[.885,'normal']]);
+}
+function showMiss(kind,phase){
+ const pre=$('pre').checked&&Math.random()<.22;
+ let title,msg,ey='NORMAL ROTATION';
+ if(modeState==='st'){
+  const m=selectedMode;
+  if(m==='kaworu'&&Math.random()<.07){title='KAWORU';msg='静かな光が画面を包む……';ey='PREMIUM NOTICE';kind='gold'}
+  else if(m==='asuka'&&Math.random()<.13){title='WARNING';msg='一発告知を待て。';ey='ASUKA MODE';kind='hot'}
+  else if(m==='rei'&&pre){title='先読み反応';msg='小さな変化を見逃すな。';ey='REI MODE';kind='hot'}
+  else {title=choose([[.25,'IMPACT'],[.25,'CHANCE'],[.25,'SYNCRO'],[.25,'READY']]);msg='図柄が流れていく……次の回転へ。';ey=m.toUpperCase()+' MODE'}
+ }else{
+  title=pre?choose([[.45,'先読み発生'],[.3,'警報'],[.25,'変動開始']]):choose([[.3,'図柄変動'],[.25,'SU演出'],[.25,'セリフ予告'],[.2,'使徒接近']]);
+  msg=pre?'画面にわずかな反応。期待して見守ろう。':'静かな変動。まだチャンスは残されている。';
+  if(kind==='gold'){title='金系演出';msg='強い光が画面を走る！'}
+  if(kind==='hot'){title='赤系演出';msg='緊迫した演出へ発展！'}
+ }
+ setLCD(kind,ey,title,msg,`${currentRate()}　${modeState==='st'?'ST 残り '+remaining+' 回':'NORMAL MODE'}`);
+}
+function jackpot(initial){
+ hits++;streak++;maxStreak=Math.max(maxStreak,streak);
+ let payout=1500,entry=false,kind='jackpot',title='IMPACT BONUS',msg='大当り！';
+ if(initial){
+  const r=Math.random();
+  if(r<.03){payout=1500;entry=true;title='SUPER BONUS';msg='10R大当り！ST突入！'}
+  else if(r<.59){payout=450;entry=true;title='IMPACT BONUS';msg='3R大当り！ST突入！'}
+  else {payout=450;entry=false;title='BONUS';msg='3R大当り。時短へ。'}
+ }else{payout=1500;entry=true;title='SUPER BONUS';msg='右打ち大当り！10R獲得！'}
+ balls+=payout;
+ if(entry){modeState='st';remaining=163;kind='jackpot';}
+ else {modeState='time';remaining=100;kind='hot';}
+ update();
+ setLCD(kind,'CONGRATULATIONS',title,`${msg}<br><b>${payout} BALLS</b>`,entry?'ST 163回転 / 1・2・3・4・5・6・7・8・9':'時短 100回転');
+ addHistory(`${spins}回転目　${title}`,`${payout}玉${entry?' / ST':' / 時短'}`);
+ if($('vibe').checked&&navigator.vibrate)navigator.vibrate([100,50,180]);
+ $('modeInfo').textContent=entry?'ST突入！下のモード選択から演出モードを変更できます。':'時短100回転。引き戻しを目指そう。';
+}
+function spin(){
+ if(modeState==='end'){modeState='normal';remaining=0;streak=0}
+ spins++;
+ const rate=modeState==='st'?stRate:normalRate;
+ const hit=Math.random()<rate;
+ if(modeState==='normal'){
+  const eff=normalEffect(hit);
+  if(hit){jackpot(true);return}
+  showMiss(eff,'normal');
+ }else{
+  if(hit){jackpot(false);return}
+  remaining--;
+  showMiss('normal','right');
+  if(remaining<=0){
+   const wasST=modeState==='st';modeState='normal';streak=0;modeState='normal';
+   $('subline').textContent=wasST?'ST終了　通常時へ':'時短終了　通常時へ';
+   $('modeInfo').textContent='通常時に戻りました。';
+   addHistory(`${spins}回転目`,wasST?'ST終了':'時短終了');
+  }
+ }
+ update();
+}
+$('spin').addEventListener('click',spin);
+$('auto').addEventListener('click',()=>{
+ if(autoTimer){clearInterval(autoTimer);autoTimer=null;$('auto').textContent='AUTO PLAY：OFF';$('auto').classList.remove('active')}
+ else{autoTimer=setInterval(spin,650);$('auto').textContent='AUTO PLAY：ON';$('auto').classList.add('active')}
+});
+$('reset').addEventListener('click',()=>{
+ if(autoTimer){clearInterval(autoTimer);autoTimer=null}
+ spins=hits=balls=streak=maxStreak=remaining=0;modeState='normal';history=[];update();$('auto').textContent='AUTO PLAY：OFF';$('auto').classList.remove('active');
+ $('history').innerHTML='<div class="row"><span>まだ履歴はありません</span><span>—</span></div>';
+ setLCD('normal','SYSTEM READY','IMPACT<br>START','ハンドルを回して、演出を楽しもう。<br>中央のボタンで1回転。','1 / 319.7　NORMAL MODE');
+});
+$('mode').addEventListener('change',e=>{
+ if(e.target.value!=='normal')selectedMode=e.target.value;
+ if(e.target.value==='normal'){if(modeState==='st')modeState='st';$('modeInfo').textContent='通常時はノーマルモードです。ST中の演出モードは選択内容に応じて切り替わります。'}
+ else{$('modeInfo').textContent=modes[e.target.value][1];}
+});
+update();
+})();
+</script>
+</body></html>
