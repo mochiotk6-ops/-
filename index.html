@@ -22,105 +22,110 @@ function updateGauge(filled,tier){const colors=['#438cff','#ad55ff','#ff3d31','#
 function hideGauge(){$('chanceGauge').classList.remove('show');[...$('gaugeTrack').children].forEach(cell=>cell.classList.remove('filled'));$('gaugeCount').textContent='0 / 4';}
 function flash(){ $('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go')}
 function rain(){for(let i=0;i<38;i++){let e=document.createElement('span');e.className='coin';e.textContent=Math.random()>.35?'🪙':'✨';e.style.left=Math.random()*100+'%';e.style.animationDelay=Math.random()*.8+'s';$('coins').append(e);setTimeout(()=>e.remove(),2700)}}
+async function runChanceUp(m,tiers){
+  let tier=0;
+  m.className='machine tier-blue';stars(2);updateGauge(0,tier);
+  setText('チャンスアップ突入！！','青からスタート！全4回の昇格抽選');await sleep(650);
+  for(let attempt=1;attempt<=4;attempt++){
+    const current=tiers[tier];
+    setText(`${current.name}保留！`,`CHANCE UP ${attempt}/4　昇格を祈れ……！`);
+    await sleep(650);
+    let outcome='stay';
+    const previousTier=tier;
+    // 金確定は各回1%。金・虹到達後は抽選しない。
+    if(tier<3 && Math.random()<.01){tier=3;outcome='gold';}
+    else if(tier<3 && Math.random()<current.prob){
+      // 通常昇格に当選した場合のみ、5%で飛び級抽選。
+      if((tier===0 || tier===2) && Math.random()<.05){tier=tier===0?2:3;outcome='jump';}
+      else {tier++;outcome='upgrade';}
+    }
+    // 金へ初めて到達した時点で30%の虹昇格抽選。
+    if(previousTier<3 && tier===3 && Math.random()<.30){tier=4;outcome='rainbow';}
+    const next=tiers[tier];
+    updateGauge(attempt,tier);
+    if(outcome!=='stay'){
+      m.className=`machine ${next.cls}`;stars(next.stars);
+      const label=outcome==='rainbow'?'🌈 虹に昇格！！':outcome==='gold'?'金確定！！':outcome==='jump'?'飛び級！！':`${next.name}に昇格！！`;
+      setText(label,`CHANCE UP ${attempt}/4　現在：${next.name}`);flash();await sleep(850);
+    }else{
+      setText('昇格せず……',`CHANCE UP ${attempt}/4　現在：${next.name}　まだチャンスはある！`);await sleep(650);
+    }
+  }
+  const finalTier=tiers[tier];updateGauge(4,tier);m.className=`machine ${finalTier.cls}`;stars(finalTier.stars);
+  setText(`${finalTier.name}リーチ！！`,'チャンスアップ終了！中央リールの結果は……');await sleep(700);
+  return finalTier.hit;
+}
 async function spin(){
  if(busy)return;
  busy=true;
- const spinButton=$('spin');
- spinButton.disabled=true;
- spinButton.setAttribute('aria-busy','true');
+ const spinButton=$('spin');spinButton.disabled=true;spinButton.setAttribute('aria-busy','true');
  try {
- hideGauge();
- total++;
- $('count').textContent='TOTAL '+total;
- const m=$('machine');m.className='machine';stars(1);setText('いくぞ……','');
- const [left,right]=drawLeftRight();
- // リールは左→右→中央の順。中央は演出の後に抽選する。
- for(let i=0;i<3;i++){$('r'+i).classList.add('spinning');$('r'+i).classList.remove('stopped');$('r'+i).querySelector('.symbol').textContent=pick()}
- await sleep(250);
- $('r0').classList.remove('spinning');$('r0').classList.add('stopped');$('r0').querySelector('.symbol').textContent=left;
- await sleep(220);
- $('r2').classList.remove('spinning');$('r2').classList.add('stopped');$('r2').querySelector('.symbol').textContent=right;
- const reach=left===right;
- let center;
- let enteredChanceUp=false;
- if(reach){
-   const tiers=[
-     {name:'青',cls:'tier-blue',prob:.40,hit:.05,stars:2},
-     {name:'紫',cls:'tier-purple',prob:.20,hit:.10,stars:3},
-     {name:'赤',cls:'tier-red',prob:.07,hit:.40,stars:4},
-     {name:'金',cls:'tier-gold',prob:0,hit:.80,stars:5},
-     {name:'虹',cls:'tier-rainbow',prob:0,hit:1,stars:5}
-   ];
-   m.className='machine reach';
-   setText('リーチ！！','中央リールに注目……');flash();await sleep(650);
-   // リーチからチャンスアップへ進む確率は60%。非突入時の当選率は3%。
-   const entersChanceUp=Math.random()<.60;
-   enteredChanceUp=entersChanceUp;
-   let finalHitRate=.03;
-   if(entersChanceUp){
-     let tier=0;
-     m.className='machine tier-blue';stars(2);updateGauge(0,tier);
-     setText('チャンスアップ突入！！','青からスタート！全4回の昇格抽選');await sleep(650);
-     for(let attempt=1;attempt<=4;attempt++){
-       const current=tiers[tier];
-       setText(`${current.name}保留！`,`CHANCE UP ${attempt}/4　昇格を祈れ……！`);
-       await sleep(650);
-       let outcome='stay';
-       const previousTier=tier;
-       // 金確定は各回1%。金到達済みなら抽選しない。
-       if(tier<3 && Math.random()<.01){tier=3;outcome='gold';}
-       else if(tier<3 && Math.random()<current.prob){
-         // 通常昇格当選後に5%で飛び級。対象は青→赤、赤→金。
-         if((tier===0 || tier===2) && Math.random()<.05){tier=tier===0?2:3;outcome='jump';}
-         else {tier++;outcome='upgrade';}
-       }
-       // 金へ到達したタイミングで30%の虹昇格抽選を1回行う。
-       if(previousTier<3 && tier===3 && Math.random()<.30){tier=4;outcome='rainbow';}
-       const next=tiers[tier];
-       updateGauge(attempt,tier);
-       if(outcome!=='stay'){
-         m.className=`machine ${next.cls}`;stars(next.stars);
-         const label=outcome==='rainbow'?'🌈 虹に昇格！！':outcome==='gold'?'金確定！！':outcome==='jump'?'飛び級！！':`${next.name}に昇格！！`;
-         setText(label,`CHANCE UP ${attempt}/4　現在：${next.name}`);flash();await sleep(850);
-       }else{
-         setText('昇格せず……',`CHANCE UP ${attempt}/4　現在：${next.name}　まだチャンスはある！`);await sleep(650);
-       }
-     }
-     finalHitRate=tiers[tier].hit;
-     const finalTier=tiers[tier];updateGauge(4,tier);m.className=`machine ${finalTier.cls}`;stars(finalTier.stars);
-     setText(`${finalTier.name}リーチ！！`,'チャンスアップ終了！中央リールの結果は……');await sleep(700);
-   }else{
-     setText('通常リーチ','チャンスアップなし。期待度は通常のまま……');await sleep(700);
-   }
-   // チャンスアップ終了後、色ごとの当選率で中央リールを決定。
-   center=Math.random()<finalHitRate?left:pickDifferent([left]);
- }else{
-   await sleep(220);
-   center=pickDifferent([left,right]);
- }
- $('r1').classList.remove('spinning');$('r1').classList.add('stopped');$('r1').querySelector('.symbol').textContent=center;
- await sleep(500);
- let win=left===right&&right===center;
- // チャンスアップ非突入の通常リーチでハズレた場合、40%で復活演出。
- if(reach && !enteredChanceUp && !win && Math.random()<.40){
-   m.className='machine reach';setText('……まだ終わらない！','復活のチャンス！！');await sleep(650);flash();
-   m.className='machine win';$('r1').querySelector('.symbol').textContent=left;await sleep(500);win=true;
-   setText('復活大当たり！！','土壇場からの大逆転！！');rain();
- }
- if(win){m.className='machine win';stars(5);if(!$('status').textContent.includes('復活'))setText('大当たり！！！！','最高。脳汁演出発生！！');flash();rain();}
- else if(reach){m.className='machine lose';setText('ハズレ……','次こそは。');}
- else{m.className='machine';stars(1);setText('NEXT CHANCE','まだまだこれから。');}
- // 結果表示が出た時点で次のSPINを受け付ける。余分な待機時間は設けない。
- hideGauge();
- } catch (error) {
-   console.error('DOPA SLOT spin error:', error);
-   setText('エラーが発生しました','SPINを押してもう一度遊べます');
- } finally {
-   // どの結果・エラー経路でも必ず次の抽選を受け付ける。
-   hideGauge();
-   busy=false;
-   spinButton.disabled=false;
-   spinButton.removeAttribute('aria-busy');
+  hideGauge();total++;$('count').textContent='TOTAL '+total;
+  const m=$('machine');m.className='machine';stars(1);setText('いくぞ……','');
+  const [left,right]=drawLeftRight();
+  for(let i=0;i<3;i++){$('r'+i).classList.add('spinning');$('r'+i).classList.remove('stopped');$('r'+i).querySelector('.symbol').textContent=pick()}
+  await sleep(250);
+  $('r0').classList.remove('spinning');$('r0').classList.add('stopped');$('r0').querySelector('.symbol').textContent=left;
+  await sleep(220);
+  $('r2').classList.remove('spinning');$('r2').classList.add('stopped');$('r2').querySelector('.symbol').textContent=right;
+  const reach=left===right;
+  const tiers=[
+    {name:'青',cls:'tier-blue',prob:.40,hit:.05,stars:2},
+    {name:'紫',cls:'tier-purple',prob:.20,hit:.10,stars:3},
+    {name:'赤',cls:'tier-red',prob:.07,hit:.40,stars:4},
+    {name:'金',cls:'tier-gold',prob:0,hit:.80,stars:5},
+    {name:'虹',cls:'tier-rainbow',prob:0,hit:1,stars:5}
+  ];
+  let center, finalHitRate=null, enteredChanceUp=false;
+  if(reach){
+    m.className='machine reach';setText('リーチ！！','中央リールに注目……');flash();await sleep(650);
+    if(Math.random()<.60){
+      enteredChanceUp=true;
+      finalHitRate=await runChanceUp(m,tiers);
+    }else{
+      setText('通常リーチ','チャンスアップなし。期待度は通常のまま……');await sleep(550);
+      // 通常リーチはまず3%で中央絵柄が揃う。
+      center=Math.random()<.03?left:pickDifferent([left]);
+      $('r1').classList.remove('spinning');$('r1').classList.add('stopped');$('r1').querySelector('.symbol').textContent=center;
+      await sleep(450);
+      // 通常リーチのハズレから40%でチャンスアップ演出へ復活。
+      if(center!==left && Math.random()<.40){
+        setText('まだ終わらない！','チャンスアップ復活！！');flash();await sleep(650);
+        finalHitRate=await runChanceUp(m,tiers);
+        enteredChanceUp=true;
+      }
+    }
+  }else{
+    await sleep(220);
+    center=pickDifferent([left,right]);
+  }
+  // チャンスアップ直行、または通常リーチからの復活後に最終当選率で中央を決定。
+  if(finalHitRate!==null){
+    center=Math.random()<finalHitRate?left:pickDifferent([left]);
+    $('r1').classList.remove('spinning');$('r1').classList.add('stopped');$('r1').querySelector('.symbol').textContent=center;
+  }else if(!reach){
+    $('r1').classList.remove('spinning');$('r1').classList.add('stopped');$('r1').querySelector('.symbol').textContent=center;
+  }
+  await sleep(450);
+  let win=left===right&&right===center;
+  // 最終的なハズレから大当たりへの復活は別抽選。リーチ時0.5%、リーチなし0.1%。
+  if(!win && reach && Math.random()<.005){
+    m.className='machine reach';setText('まだ終わらない……！','奇跡の復活演出！！');await sleep(650);flash();
+    $('r1').querySelector('.symbol').textContent=left;await sleep(450);win=true;
+    setText('復活大当たり！！','土壇場からの大逆転！！');
+  }else if(!win && !reach && Math.random()<.001){
+    m.className='machine';setText('……！？','まさかの復活演出！！');await sleep(650);flash();
+    $('r1').querySelector('.symbol').textContent=left;await sleep(450);win=true;
+    setText('奇跡の大当たり！！','リーチなしからのプレミア復活！！');
+  }
+  if(win){m.className='machine win';stars(5);if(!$('status').textContent.includes('復活'))setText('大当たり！！！！','最高。脳汁演出発生！！');flash();rain();}
+  else if(reach){m.className='machine lose';setText('ハズレ……','次こそは。');}
+  else{m.className='machine';stars(1);setText('NEXT CHANCE','まだまだこれから。');}
+  hideGauge();
+ }catch(error){
+  console.error('DOPA SLOT spin error:',error);setText('エラーが発生しました','SPINを押してもう一度遊べます');
+ }finally{
+  hideGauge();busy=false;spinButton.disabled=false;spinButton.removeAttribute('aria-busy');
  }
 }
 $('spin').addEventListener('click', () => {
