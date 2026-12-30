@@ -24,6 +24,7 @@ function flash(){ $('flash').classList.remove('go');void $('flash').offsetWidth;
 function rain(){for(let i=0;i<38;i++){let e=document.createElement('span');e.className='coin';e.textContent=Math.random()>.35?'🪙':'✨';e.style.left=Math.random()*100+'%';e.style.animationDelay=Math.random()*.8+'s';$('coins').append(e);setTimeout(()=>e.remove(),2700)}}
 async function spin(){
  if(busy)return;busy=true;hideGauge();total++;$('count').textContent='TOTAL '+total;$('spin').disabled=true;
+ try {
  const m=$('machine');m.className='machine';stars(1);setText('いくぞ……','');
  const [left,right]=drawLeftRight();
  // リールは左→右→中央の順。中央は演出の後に抽選する。
@@ -86,11 +87,17 @@ async function spin(){
  }
  $('r1').classList.remove('spinning');$('r1').classList.add('stopped');$('r1').querySelector('.symbol').textContent=center;
  await sleep(500);
- const win=out[0]===out[1]&&out[1]===out[2];
+ const win=left===right&&right===center;
  if(win){m.className='machine win';stars(5);setText('大当たり！！！！','最高。脳汁演出発生！！');flash();rain();}
  else if(reach){m.className='machine lose';setText('ハズレ……','次こそは。');}
  else{m.className='machine';stars(1);setText('NEXT CHANCE','まだまだこれから。');}
- await sleep(900);hideGauge();busy=false;$('spin').disabled=false;
+ await sleep(900);hideGauge();
+ } catch (error) {
+   console.error('DOPA SLOT spin error:', error);
+   setText('エラーが発生しました','SPINを押してもう一度遊べます');
+ } finally {
+   hideGauge();busy=false;$('spin').disabled=false;
+ }
 }
 $('spin').addEventListener('click',spin);
 </script></body></html>
