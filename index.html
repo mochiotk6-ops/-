@@ -110,7 +110,8 @@ async function spin(){
  if(win){m.className='machine win';stars(5);if(!$('status').textContent.includes('復活'))setText('大当たり！！！！','最高。脳汁演出発生！！');flash();rain();}
  else if(reach){m.className='machine lose';setText('ハズレ……','次こそは。');}
  else{m.className='machine';stars(1);setText('NEXT CHANCE','まだまだこれから。');}
- await sleep(900);hideGauge();
+ // 結果表示が出た時点で次のSPINを受け付ける。余分な待機時間は設けない。
+ hideGauge();
  } catch (error) {
    console.error('DOPA SLOT spin error:', error);
    setText('エラーが発生しました','SPINを押してもう一度遊べます');
