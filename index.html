@@ -5,22 +5,51 @@
 <title>DOPA SLOT</title>
 <style>
 :root{--gold:#ffd85a;--pink:#ff3e91;--cyan:#55eaff}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#4b258c,#160d35 70%);color:white;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center}.app{width:min(100%,520px);padding:14px 14px 28px;overflow:hidden}.logo{margin:8px 0 16px;text-align:center;font-size:clamp(30px,8vw,46px);font-weight:1000;font-style:italic;letter-spacing:2px;color:#fff1a3;-webkit-text-stroke:2px #8d164d;text-shadow:3px 4px 0 #32104e,0 0 22px #ffb52c;border:5px solid var(--gold);border-radius:18px;padding:10px 4px;background:linear-gradient(110deg,#ed315e,#ff9d25,#ed315e);box-shadow:0 0 0 4px #5d1b7a,0 0 24px #ffb52c}.machine{border:5px solid #ffdf68;border-radius:24px;padding:12px;background:linear-gradient(145deg,#fff4c8,#b8a9cf 45%,#271944);box-shadow:0 0 0 4px #6c2a9a,0 0 28px #ff4e9b;transition:.25s}.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.reel{height:clamp(170px,48vw,230px);overflow:hidden;border:4px solid #241a39;border-radius:15px;background:linear-gradient(#fdf8e9,#d8d1e7);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 0 18px #44335c}.symbol{font-size:clamp(48px,14vw,76px);font-weight:900;color:#311c49;text-shadow:0 3px #fff;display:grid;place-items:center;width:100%;height:100%;transition:transform .12s}.reel.spinning .symbol{filter:blur(3px);animation:roll .09s linear infinite}.reel.stopped .symbol{animation:pop .35s ease}@keyframes roll{0%{transform:translateY(-45%)}100%{transform:translateY(45%)}}@keyframes pop{0%{transform:scale(.65)}75%{transform:scale(1.16)}100%{transform:scale(1)}}.line{height:4px;background:#ffdf68;box-shadow:0 0 12px #ffdf68;margin:-50% 0 0;position:relative;z-index:2;opacity:.9}.status{min-height:76px;text-align:center;display:flex;align-items:center;justify-content:center;font-size:clamp(25px,7vw,40px);font-weight:1000;letter-spacing:1px;color:#fff;text-shadow:3px 4px 0 #2b104b,-2px -2px #e52e68,0 0 20px #ffdb50;margin:12px 0}.sub{font-size:13px;text-align:center;color:#e8dafa;min-height:22px}.controls{display:flex;gap:12px;justify-content:center;margin:14px 0}.btn{border:0;border-radius:50%;width:104px;height:104px;font-size:21px;font-weight:1000;color:#5a1738;background:radial-gradient(circle at 35% 25%,#fff7bc,#ffc42d 55%,#e65b24);box-shadow:0 7px 0 #8c2b34,0 0 24px #ffb52b;cursor:pointer}.btn:disabled{filter:grayscale(.7);opacity:.6}.secondary{border-radius:18px;width:82px;height:54px;align-self:center;font-size:15px;color:white;background:linear-gradient(#6b4a9b,#33205c);box-shadow:0 4px 0 #170d31}.meter{display:flex;justify-content:space-between;align-items:center;background:#170d2dcc;border:1px solid #8567b4;border-radius:14px;padding:10px 14px;font-weight:700}.stars{color:#ffe35b;letter-spacing:3px}.machine.reach{border-color:#ff4c99;box-shadow:0 0 0 4px #ff4c99,0 0 32px #ff2c9a}.machine.hot{border-color:#ff3d31;box-shadow:0 0 0 4px #ff3d31,0 0 38px #ff3d31}.machine.win{animation:jack .5s alternate infinite;border-color:#fff;box-shadow:0 0 0 5px #ffdb42,0 0 55px #fff}.machine.lose{filter:grayscale(.9);}.flash{position:fixed;inset:0;pointer-events:none;opacity:0;background:white;z-index:5}.flash.go{animation:flash .55s ease}@keyframes flash{0%{opacity:0}15%{opacity:.9}100%{opacity:0}}@keyframes jack{from{filter:hue-rotate(0deg) brightness(1)}to{filter:hue-rotate(80deg) brightness(1.35)}}.coins{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}.coin{position:absolute;top:-30px;font-size:24px;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.2}}.small{font-size:11px;color:#b9a9d4;text-align:center;margin-top:15px}
-</style></head><body><div class="app"><div class="logo">✦ DOPA SLOT ✦</div><div class="machine" id="machine"><div class="reels"><div class="reel" id="r0"><div class="symbol">🍒</div></div><div class="reel" id="r1"><div class="symbol">⭐</div></div><div class="reel" id="r2"><div class="symbol">🔔</div></div></div></div><div class="status" id="status">運命の1回転。</div><div class="sub" id="sub">ボタンを押して抽選開始</div><div class="controls"><button class="btn" id="spin">SPIN</button><button class="btn secondary" id="fast">高速演出<br>OFF</button></div><div class="meter"><span>CHANCE</span><span class="stars" id="stars">★☆☆☆☆</span><span id="count">TOTAL 0</span></div><div class="small">演出を楽しむための無料デモ・ゲーム内通貨なし</div></div><div class="flash" id="flash"></div><div class="coins" id="coins"></div>
+</style></head><body><div class="app"><div class="logo">✦ DOPA SLOT ✦</div><div class="machine" id="machine"><div class="reels"><div class="reel" id="r0"><div class="symbol">🍒</div></div><div class="reel" id="r1"><div class="symbol">⭐</div></div><div class="reel" id="r2"><div class="symbol">🔔</div></div></div></div><div class="status" id="status">運命の1回転。</div><div class="sub" id="sub">ボタンを押して抽選開始</div><div class="controls"><button class="btn" id="spin">SPIN</button></div><div class="meter"><span>CHANCE</span><span class="stars" id="stars">★☆☆☆☆</span><span id="count">TOTAL 0</span></div><div class="small">演出を楽しむための無料デモ・ゲーム内通貨なし</div></div><div class="flash" id="flash"></div><div class="coins" id="coins"></div>
 <script>
-const symbols=['🍒','⭐','🔔','💎','👑','🔥','🎁'];let busy=false,fast=false,total=0;const $=id=>document.getElementById(id);const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const symbols=['🍒','⭐','🔔','💎','👑','🔥','🎁'];let busy=false,total=0;const $=id=>document.getElementById(id);const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function pick(){return symbols[Math.floor(Math.random()*symbols.length)]}
-function result(){let a,b,c;const x=Math.random();if(x<.075){a=pick();b=a;c=a;}else if(x<.34){a=pick();b=a;c=pick();if(c===a)c=symbols[(symbols.indexOf(a)+1)%symbols.length];}else{a=pick();b=pick();c=pick();if(a===b||b===c||a===c){c=symbols[(symbols.indexOf(c)+2)%symbols.length];}}return [a,b,c]}
+function result(){
+  // 配列は [左, 中央, 右]。リーチは左と右が揃う形にする。
+  const x=Math.random(),a=pick();
+  if(x<.075)return [a,a,a];
+  if(x<.34){let c=pick();while(c===a)c=pick();return [a,pick(),a]}
+  let b=pick(),c=pick();
+  while(b===a)b=pick();while(c===a||c===b)c=pick();
+  return [a,b,c];
+}
 function setText(t,s){$('status').textContent=t;$('sub').textContent=s}
 function stars(n){$('stars').textContent='★'.repeat(n)+'☆'.repeat(5-n)}
 function flash(){ $('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go')}
 function rain(){for(let i=0;i<38;i++){let e=document.createElement('span');e.className='coin';e.textContent=Math.random()>.35?'🪙':'✨';e.style.left=Math.random()*100+'%';e.style.animationDelay=Math.random()*.8+'s';$('coins').append(e);setTimeout(()=>e.remove(),2700)}}
-async function spin(){if(busy)return;busy=true;total++;$('count').textContent='TOTAL '+total;$('spin').disabled=true;let m=$('machine');m.className='machine';stars(1);setText('いくぞ……','');let out=result();let delay=fast?220:720;
-for(let i=0;i<3;i++){$('r'+i).classList.add('spinning');$('r'+i).classList.remove('stopped');$('r'+i).querySelector('.symbol').textContent=pick()}
-await sleep(fast?250:650);$('r0').classList.remove('spinning');$('r0').classList.add('stopped');$('r0').querySelector('.symbol').textContent=out[0];await sleep(delay);
-$('r1').classList.remove('spinning');$('r1').classList.add('stopped');$('r1').querySelector('.symbol').textContent=out[1];await sleep(delay);
-let reach=out[0]===out[1]||out[1]===out[2]||out[0]===out[2];if(reach){m.classList.add('reach');stars(2);setText('リーチ！！','まだ終わらない……');if(!fast){flash();await sleep(450)}let level=Math.random();if(level<.55){stars(3);m.classList.add('hot');setText('チャンスアップ！！','枠の色が変化した！');await sleep(fast?180:650)}if(level<.2){stars(5);setText('激アツ！！','期待度最高潮……！');flash();await sleep(fast?180:700)}}
-await sleep(fast?100:400);$('r2').classList.remove('spinning');$('r2').classList.add('stopped');$('r2').querySelector('.symbol').textContent=out[2];await sleep(fast?150:500);
-let win=out[0]===out[1]&&out[1]===out[2];if(win){m.className='machine win';stars(5);setText('大当たり！！！！','最高。脳汁演出発生！！');flash();rain();}else if(reach){m.className='machine lose';setText('ハズレ……','次こそは。');}else{m.className='machine';stars(1);setText('NEXT CHANCE','まだまだこれから。')}
-await sleep(fast?450:900);busy=false;$('spin').disabled=false;}
-$('spin').addEventListener('click',spin);$('fast').addEventListener('click',()=>{fast=!fast;$('fast').innerHTML='高速演出<br>'+(fast?'ON':'OFF')});
+async function spin(){
+ if(busy)return;busy=true;total++;$('count').textContent='TOTAL '+total;$('spin').disabled=true;
+ const m=$('machine');m.className='machine';stars(1);setText('いくぞ……','');
+ const out=result();
+ // リーチ判定前は従来の高速演出相当。停止順は左→右→中央。
+ for(let i=0;i<3;i++){$('r'+i).classList.add('spinning');$('r'+i).classList.remove('stopped');$('r'+i).querySelector('.symbol').textContent=pick()}
+ await sleep(250);
+ $('r0').classList.remove('spinning');$('r0').classList.add('stopped');$('r0').querySelector('.symbol').textContent=out[0];
+ await sleep(220);
+ $('r2').classList.remove('spinning');$('r2').classList.add('stopped');$('r2').querySelector('.symbol').textContent=out[2];
+ const reach=out[0]===out[2];
+ if(reach){
+   // リーチ後は通常演出のテンポに切り替える。
+   m.classList.add('reach');stars(2);setText('リーチ！！','まだ終わらない……');flash();await sleep(450);
+   const level=Math.random();
+   if(level<.55){stars(3);m.classList.add('hot');setText('チャンスアップ！！','枠の色が変化した！');await sleep(650)}
+   if(level<.2){stars(5);setText('激アツ！！','期待度最高潮……！');flash();await sleep(700)}
+   await sleep(400);
+ }else{
+   await sleep(220);
+ }
+ $('r1').classList.remove('spinning');$('r1').classList.add('stopped');$('r1').querySelector('.symbol').textContent=out[1];
+ await sleep(500);
+ const win=out[0]===out[1]&&out[1]===out[2];
+ if(win){m.className='machine win';stars(5);setText('大当たり！！！！','最高。脳汁演出発生！！');flash();rain();}
+ else if(reach){m.className='machine lose';setText('ハズレ……','次こそは。');}
+ else{m.className='machine';stars(1);setText('NEXT CHANCE','まだまだこれから。');}
+ await sleep(900);busy=false;$('spin').disabled=false;
+}
+$('spin').addEventListener('click',spin);
 </script></body></html>
