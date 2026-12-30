@@ -5,9 +5,23 @@
 <title>DOPA SLOT</title>
 <style>
 :root{--gold:#ffd85a;--pink:#ff3e91;--cyan:#55eaff}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#4b258c,#160d35 70%);color:white;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center}.app{width:min(100%,520px);padding:14px 14px 28px;overflow:hidden}.logo{margin:8px 0 16px;text-align:center;font-size:clamp(30px,8vw,46px);font-weight:1000;font-style:italic;letter-spacing:2px;color:#fff1a3;-webkit-text-stroke:2px #8d164d;text-shadow:3px 4px 0 #32104e,0 0 22px #ffb52c;border:5px solid var(--gold);border-radius:18px;padding:10px 4px;background:linear-gradient(110deg,#ed315e,#ff9d25,#ed315e);box-shadow:0 0 0 4px #5d1b7a,0 0 24px #ffb52c}.machine{border:5px solid #42e879;border-radius:24px;padding:12px;background:linear-gradient(145deg,#fff4c8,#b8a9cf 45%,#271944);box-shadow:0 0 0 4px #27c95b,0 0 28px #42e879;transition:.25s}.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.reel{height:clamp(170px,48vw,230px);overflow:hidden;border:4px solid #241a39;border-radius:15px;background:linear-gradient(#fdf8e9,#d8d1e7);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 0 18px #44335c}.symbol{font-size:clamp(48px,14vw,76px);font-weight:900;color:#311c49;text-shadow:0 3px #fff;display:grid;place-items:center;width:100%;height:100%;transition:transform .12s}.reel.spinning .symbol{filter:blur(3px);animation:roll .09s linear infinite}.reel.stopped .symbol{animation:pop .35s ease}@keyframes roll{0%{transform:translateY(-45%)}100%{transform:translateY(45%)}}@keyframes pop{0%{transform:scale(.65)}75%{transform:scale(1.16)}100%{transform:scale(1)}}.line{height:4px;background:#ffdf68;box-shadow:0 0 12px #ffdf68;margin:-50% 0 0;position:relative;z-index:2;opacity:.9}.status{min-height:76px;text-align:center;display:flex;align-items:center;justify-content:center;font-size:clamp(25px,7vw,40px);font-weight:1000;letter-spacing:1px;color:#fff;text-shadow:3px 4px 0 #2b104b,-2px -2px #e52e68,0 0 20px #ffdb50;margin:12px 0}.sub{font-size:13px;text-align:center;color:#e8dafa;min-height:22px}.controls{display:flex;gap:12px;justify-content:center;margin:14px 0}.btn{border:0;border-radius:50%;width:104px;height:104px;font-size:21px;font-weight:1000;color:#5a1738;background:radial-gradient(circle at 35% 25%,#fff7bc,#ffc42d 55%,#e65b24);box-shadow:0 7px 0 #8c2b34,0 0 24px #ffb52b;cursor:pointer}.btn:disabled{filter:grayscale(.7);opacity:.6}.secondary{border-radius:18px;width:82px;height:54px;align-self:center;font-size:15px;color:white;background:linear-gradient(#6b4a9b,#33205c);box-shadow:0 4px 0 #170d31}.meter{display:flex;justify-content:space-between;align-items:center;background:#170d2dcc;border:1px solid #8567b4;border-radius:14px;padding:10px 14px;font-weight:700}.stars{color:#ffe35b;letter-spacing:3px}.machine.reach{border-color:#438cff;box-shadow:0 0 0 4px #438cff,0 0 32px #438cff}.machine.tier-blue{border-color:#438cff;box-shadow:0 0 0 4px #438cff,0 0 32px #438cff}.machine.tier-purple{border-color:#ad55ff;box-shadow:0 0 0 4px #ad55ff,0 0 34px #ad55ff}.machine.tier-red{border-color:#ff3d31;box-shadow:0 0 0 4px #ff3d31,0 0 38px #ff3d31}.machine.tier-gold{border-color:#ffd83d;box-shadow:0 0 0 5px #ffd83d,0 0 45px #ffd83d}.machine.tier-rainbow{border:5px solid transparent;background:linear-gradient(145deg,#fff4c8,#b8a9cf 45%,#271944) padding-box;border-image:linear-gradient(90deg,#ff3b3b,#ff9b27,#ffe83d,#42e879,#438cff,#ad55ff) 1;box-shadow:0 0 0 4px #fff,0 0 18px #ff4ad8,0 0 42px #55eaff;animation:jack .35s alternate infinite}.machine.rush{border-color:#ff3e91;box-shadow:0 0 0 5px #ff3e91,0 0 48px #ff3e91;animation:jack .7s alternate infinite}.machine.win{animation:jack .5s alternate infinite;border-color:#fff;box-shadow:0 0 0 5px #ffdb42,0 0 55px #fff}.machine.lose{filter:grayscale(.9);}.flash{position:fixed;inset:0;pointer-events:none;opacity:0;background:white;z-index:5}.flash.go{animation:flash .55s ease}@keyframes flash{0%{opacity:0}15%{opacity:.9}100%{opacity:0}}@keyframes jack{from{filter:hue-rotate(0deg) brightness(1)}to{filter:hue-rotate(80deg) brightness(1.35)}}.coins{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}.coin{position:absolute;top:-30px;font-size:24px;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.2}}.chance-gauge{display:none;margin:10px 2px 4px;padding:10px 12px 12px;border:1px solid #8064ad;border-radius:13px;background:#170d2dcc}.chance-gauge.show{display:block}.gauge-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;letter-spacing:1px;margin-bottom:8px;color:#f4eaff}.gauge-track{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.gauge-cell{height:13px;border-radius:5px;background:#34264d;border:1px solid #77638f;box-shadow:inset 0 1px 3px #12091e;transition:background .2s,box-shadow .2s}.gauge-cell.filled{background:var(--gauge-color,#438cff);border-color:#fff;box-shadow:0 0 10px var(--gauge-color,#438cff),inset 0 0 4px #fff}.small{font-size:11px;color:#b9a9d4;text-align:center;margin-top:15px}.result{display:none;margin:16px 0;padding:18px 14px;border:3px solid var(--gold);border-radius:18px;background:linear-gradient(145deg,#32104f,#170d35);box-shadow:0 0 25px #ffb52b;text-align:center}.result.show{display:block}.result-title{font-size:clamp(25px,7vw,36px);font-weight:1000;color:#fff1a3;text-shadow:0 0 16px #ffb52b;margin-bottom:14px}.result-main{padding:12px 8px;margin-bottom:12px;border-radius:13px;background:#ffffff12;border:1px solid #ffdc6b}.result-main-label{font-size:14px;color:#f4dfff;font-weight:800}.result-main-value{font-size:clamp(54px,17vw,82px);line-height:1.05;font-weight:1000;color:#ffe56b;text-shadow:0 0 18px #ff9d25}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.result-item{padding:11px 6px;border-radius:10px;background:#ffffff12;border:1px solid #8064ad}.result-item span{display:block;font-size:12px;color:#d9c8f0}.result-item b{display:block;font-size:26px;color:white;margin-top:3px}.restart{display:none;width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,#ffdf59,#ff9d25);color:#4b1741;font-size:21px;font-weight:1000;box-shadow:0 5px 0 #9b3b32;cursor:pointer}.restart.show{display:block}
+
+/* 先読み演出 */
+.machine.pre-low{outline:3px solid #8deaff;outline-offset:5px;animation:prePulse .7s ease-in-out infinite alternate}
+.machine.pre-medium{outline:4px solid #ff9d35;outline-offset:5px;box-shadow:0 0 0 4px #ff8a25,0 0 30px #ff9d25;animation:preFire .45s ease-in-out infinite alternate}
+.machine.pre-high{outline:4px solid #ff3028;outline-offset:5px;box-shadow:0 0 0 4px #ff3028,0 0 35px #ff3028;animation:preElectric .18s steps(2) infinite}
+.machine.pre-mono{filter:grayscale(1);animation:preNoise .12s steps(2) infinite}
+.machine.pre-red{outline:4px solid #ff1e25;outline-offset:5px;box-shadow:0 0 0 5px #ff1e25,0 0 42px #ff1e25;animation:preFire .3s alternate infinite}
+.app:has(.machine.pre-red) .btn{box-shadow:0 0 0 4px #ff2020,0 0 28px #ff2020;background:radial-gradient(circle at 35% 25%,#ffd0d0,#ff3030 55%,#9d1010)}
+.pre-label{font-size:clamp(17px,5vw,25px);font-weight:1000;color:#fff;text-shadow:0 2px 4px #000,0 0 14px #ffdc55;letter-spacing:1px}
+@keyframes prePulse{to{box-shadow:0 0 0 4px #8deaff,0 0 28px #8deaff}}
+@keyframes preFire{to{filter:brightness(1.5) saturate(1.5)}}
+@keyframes preElectric{50%{filter:brightness(1.8) hue-rotate(35deg)}}
+@keyframes preNoise{50%{opacity:.72;transform:translateX(1px)}}
 </style></head><body><div class="app"><div class="logo">✦ DOPA SLOT ✦</div><div class="machine" id="machine"><div class="reels"><div class="reel" id="r0"><div class="symbol">🍒</div></div><div class="reel" id="r1"><div class="symbol">⭐</div></div><div class="reel" id="r2"><div class="symbol">🔔</div></div></div></div><div class="status" id="status">運命の1回転。</div><div class="sub" id="sub">ボタンを押して抽選開始</div><div class="chance-gauge" id="chanceGauge"><div class="gauge-head"><span>CHANCE UP</span><span id="gaugeCount">0 / 4</span></div><div class="gauge-track" id="gaugeTrack"><span class="gauge-cell"></span><span class="gauge-cell"></span><span class="gauge-cell"></span><span class="gauge-cell"></span></div></div><div class="controls"><button class="btn" id="spin">SPIN</button></div><div class="result" id="result"><div class="result-title">🎉 GAME OVER 🎉</div><div class="result-main"><div class="result-main-label">TOTAL ROTATIONS / 回転数</div><div class="result-main-value" id="resultTotal">0</div></div><div class="result-grid"><div class="result-item"><span>リーチ回数</span><b id="resultReach">0</b></div><div class="result-item"><span>チャンスアップ突入回数</span><b id="resultChance">0</b></div><div class="result-item" style="grid-column:1/-1"><span>RUSH突入回数</span><b id="resultRush">0</b></div></div></div><button class="restart" id="restart">↻ RESTART</button><div class="meter"><span>CHANCE</span><span class="stars" id="stars">★☆☆☆☆</span><span id="count">TOTAL 0</span></div><div class="small">演出を楽しむための無料デモ・ゲーム内通貨なし</div></div><div class="flash" id="flash"></div><div class="coins" id="coins"></div>
 <script>
 const symbols=['🍒','⭐','🔔','💎','👑','🔥','🎁'];let busy=false,total=0,rushActive=false,rushEntryPending=false,gameOver=false;
+let plannedSpins=[];let preRead=null;let preReadRemaining=0;
 let reachCount=0,chanceCount=0,rushEntryCount=0;const $=id=>document.getElementById(id);const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function pick(){return symbols[Math.floor(Math.random()*symbols.length)]}
 function pickDifferent(exclude){let v=pick();while(exclude.includes(v))v=pick();return v}
@@ -17,13 +31,69 @@ function drawLeftRight(){
   const right=pick();
   return [left,right];
 }
+function makeSpinPlan(){
+  const [left,right]=drawLeftRight();
+  const reach=left===right;
+  const directChanceUp=reach && Math.random()<.60;
+  const normalHit=reach && !directChanceUp && Math.random()<.03;
+  const revive=reach && !directChanceUp && !normalHit && Math.random()<.40;
+  const chanceUp=directChanceUp||revive;
+  const tierRolls=Array.from({length:4},()=>({gold:Math.random(),upgrade:Math.random(),jump:Math.random(),rainbow:Math.random()}));
+  let tier=0;
+  if(chanceUp){
+    for(const r of tierRolls){const prev=tier;
+      if(tier<3 && r.gold<.01) tier=3;
+      else if(tier<3 && r.upgrade<[.40,.20,.07][tier]){
+        if((tier===0||tier===2)&&r.jump<.05)tier=tier===0?2:3;else tier++;
+      }
+      if(prev<3&&tier===3&&r.rainbow<.30)tier=4;
+    }
+  }
+  return {left,right,reach,directChanceUp,normalHit,revive,chanceUp,tierRolls,finalTier:tier};
+}
+function windowHas(plans,kind){return plans.some(p=>kind==='reach'?p.reach:(p.reach&&p.chanceUp&&p.finalTier>=2));}
+function pickPreRead(plans){
+  // 各先読みの表示後3回転以内の条件成立率が、表示された演出の公称期待度になるよう
+  // 先読み発生率をベイズ則で調整。条件不成立時にもガセ先読みを抽選する。
+  const candidates=[
+    {kind:'reach',tier:'low',posterior:.30,label:'いくぞ…',cls:'pre-low'},
+    {kind:'reach',tier:'medium',posterior:.50,label:'いくぞ…',cls:'pre-medium'},
+    {kind:'reach',tier:'high',posterior:.80,label:'いくぞ…',cls:'pre-high'},
+    {kind:'reach',tier:'max',posterior:1,label:'いくぞ…',cls:'pre-high'},
+    {kind:'red',tier:'medium',posterior:.50,label:'赤保留の予感…',cls:'pre-mono'},
+    {kind:'red',tier:'high',posterior:.80,label:'赤保留接近！！',cls:'pre-red'}
+  ];
+  // 同時に複数種類が出ないよう、1回転につき候補は1つだけ選ぶ。
+  const c=candidates[Math.floor(Math.random()*candidates.length)];
+  const event=windowHas(plans,c.kind);
+  const base=plans.filter(p=>c.kind==='reach'?p.reach:(p.reach&&p.chanceUp&&p.finalTier>=2)).length/Math.max(1,plans.length);
+  const signalRate=.08;
+  let whenEvent=base>0?c.posterior*signalRate/base:0;
+  let whenNoEvent=base<1?(1-c.posterior)*signalRate/(1-base):0;
+  const scale=Math.min(1,whenEvent>1?1/whenEvent:1,whenNoEvent>1?1/whenNoEvent:1);
+  whenEvent*=scale;whenNoEvent*=scale;
+  if(Math.random()<(event?whenEvent:whenNoEvent))return {...c,kind:c.kind,remaining:3};
+  return null;
+}
+function showPreRead(state){
+  if(!state)return;
+  const m=$('machine');m.className='machine '+state.cls;
+  if(state.kind==='reach'){
+    const words={low:'くるぞ…',medium:'くるぞ！！',high:'くるぞ…',max:'確定！'};
+    $('status').textContent=state.label;
+    $('sub').textContent=words[state.tier];
+  }else{
+    $('status').textContent=state.tier==='medium'?'先読み発生…':'赤保留接近！！';
+    $('sub').textContent=state.tier==='medium'?'画面にノイズが走る…':'赤い光が強くなる…';
+  }
+}
 function setText(t,s){$('status').textContent=t;$('sub').textContent=s}
 function stars(n){$('stars').textContent='★'.repeat(n)+'☆'.repeat(5-n)}
 function updateGauge(filled,tier){const colors=['#438cff','#ad55ff','#ff3d31','#ffd83d','linear-gradient(90deg,#ff3b3b,#ff9b27,#ffe83d,#42e879,#438cff,#ad55ff)'];$('chanceGauge').classList.add('show');$('gaugeCount').textContent=`${filled} / 4`;$('chanceGauge').style.setProperty('--gauge-color',colors[tier]);[...$('gaugeTrack').children].forEach((cell,i)=>cell.classList.toggle('filled',i<filled));}
 function hideGauge(){$('chanceGauge').classList.remove('show');[...$('gaugeTrack').children].forEach(cell=>cell.classList.remove('filled'));$('gaugeCount').textContent='0 / 4';}
 function flash(){ $('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go')}
 function rain(){for(let i=0;i<38;i++){let e=document.createElement('span');e.className='coin';e.textContent=Math.random()>.35?'🪙':'✨';e.style.left=Math.random()*100+'%';e.style.animationDelay=Math.random()*.8+'s';$('coins').append(e);setTimeout(()=>e.remove(),2700)}}
-async function runChanceUp(m,tiers){
+async function runChanceUp(m,tiers,tierRolls){
   let tier=0;
   m.className='machine tier-blue';stars(2);updateGauge(0,tier);
   setText('チャンスアップ突入！！','青からスタート！全4回の昇格抽選');await sleep(650);
@@ -34,14 +104,15 @@ async function runChanceUp(m,tiers){
     let outcome='stay';
     const previousTier=tier;
     // 金確定は各回1%。金・虹到達後は抽選しない。
-    if(tier<3 && Math.random()<.01){tier=3;outcome='gold';}
-    else if(tier<3 && Math.random()<current.prob){
+    const roll=tierRolls?.[attempt-1] || {gold:Math.random(),upgrade:Math.random(),jump:Math.random(),rainbow:Math.random()};
+    if(tier<3 && roll.gold<.01){tier=3;outcome='gold';}
+    else if(tier<3 && roll.upgrade<current.prob){
       // 通常昇格に当選した場合のみ、5%で飛び級抽選。
-      if((tier===0 || tier===2) && Math.random()<.05){tier=tier===0?2:3;outcome='jump';}
+      if((tier===0 || tier===2) && roll.jump<.05){tier=tier===0?2:3;outcome='jump';}
       else {tier++;outcome='upgrade';}
     }
     // 金へ初めて到達した時点で30%の虹昇格抽選。
-    if(previousTier<3 && tier===3 && Math.random()<.30){tier=4;outcome='rainbow';}
+    if(previousTier<3 && tier===3 && roll.rainbow<.30){tier=4;outcome='rainbow';}
     const next=tiers[tier];
     updateGauge(attempt,tier);
     if(outcome!=='stay'){
@@ -63,7 +134,16 @@ async function spin(){
  try {
   if(gameOver)return;
   hideGauge();total++;$('count').textContent='TOTAL '+total;
-  const m=$('machine');m.className='machine';stars(1);
+  // 通常時は現在回転を含む3回転分を先に内部抽選し、その結果から先読みを決定する。
+  if(!rushActive){
+    if(plannedSpins.length===0)plannedSpins=[makeSpinPlan(),makeSpinPlan(),makeSpinPlan()];
+    else plannedSpins.push(makeSpinPlan());
+    var currentPlan=plannedSpins.shift();
+    if(preReadRemaining>0){preReadRemaining--;if(preReadRemaining===0)preRead=null;}
+    if(!preRead){preRead=pickPreRead([currentPlan,...plannedSpins.slice(0,2)]);if(preRead)preReadRemaining=3;}
+    if(preRead){showPreRead(preRead);await sleep(300);}
+  }else{plannedSpins=[];preRead=null;preReadRemaining=0;var currentPlan=makeSpinPlan();}
+  const m=$('machine');if(!preRead)m.className='machine';stars(1);
   let enteredRush=false;
   if(rushEntryPending){
     rushEntryPending=false;
@@ -73,8 +153,9 @@ async function spin(){
     }else{setText('いくぞ……','');}
   }else if(rushActive){setText('RUSH継続中！！','次のリーチに期待！');}
   else{setText('いくぞ……','');}
-  let [left,right]=drawLeftRight();
-  if(rushActive){right=left;} // ラッシュ中は必ずリーチ
+  if(preRead && preReadRemaining>0)showPreRead(preRead);
+  let [left,right]=[currentPlan.left,currentPlan.right];
+  if(rushActive){right=left;currentPlan.reach=true;currentPlan.directChanceUp=Math.random()<.60;currentPlan.chanceUp=currentPlan.directChanceUp;currentPlan.normalHit=false;currentPlan.revive=false;} // ラッシュ中は必ずリーチ
 
   for(let i=0;i<3;i++){$('r'+i).classList.add('spinning');$('r'+i).classList.remove('stopped');$('r'+i).querySelector('.symbol').textContent=pick()}
   await sleep(250);
@@ -93,24 +174,24 @@ async function spin(){
   if(reach){
     reachCount++;
     m.className='machine reach';setText('リーチ！！','中央リールに注目……');flash();await sleep(650);
-    if(Math.random()<.60){
+    if(currentPlan.directChanceUp){
       enteredChanceUp=true;chanceCount++;
-      finalHitRate=await runChanceUp(m,tiers);
+      finalHitRate=await runChanceUp(m,tiers,currentPlan.tierRolls);
     }else{
       setText('通常リーチ','チャンスアップなし。期待度は通常のまま……');await sleep(550);
       // 通常リーチはまず3%で中央絵柄が揃う。
-      center=Math.random()<.03?left:pickDifferent([left]);
+      center=currentPlan.normalHit?left:pickDifferent([left]);
       $('r1').classList.remove('spinning');$('r1').classList.add('stopped');$('r1').querySelector('.symbol').textContent=center;
       await sleep(450);
       // 通常リーチのハズレから40%でチャンスアップ演出へ復活。
-      if(center!==left && Math.random()<.40){
+      if(center!==left && currentPlan.revive){
         setText('まだ終わらない！','チャンスアップ復活！！');flash();await sleep(650);
         // 復活演出でも中央リールを再び回転させ、チャンスアップ中は回転を継続。
         const centerReel=$('r1');
         centerReel.classList.remove('stopped');
         centerReel.classList.add('spinning');
         centerReel.querySelector('.symbol').textContent=pick();
-        finalHitRate=await runChanceUp(m,tiers);
+        finalHitRate=await runChanceUp(m,tiers,currentPlan.tierRolls);
         enteredChanceUp=true;chanceCount++;
       }
     }
@@ -172,7 +253,7 @@ $('spin').addEventListener('click', () => {
 $('restart').addEventListener('click',()=>{
   if(busy)return;
   total=0;reachCount=0;chanceCount=0;rushEntryCount=0;
-  rushActive=false;rushEntryPending=false;gameOver=false;
+  rushActive=false;rushEntryPending=false;gameOver=false;plannedSpins=[];preRead=null;preReadRemaining=0;
   $('count').textContent='TOTAL 0';
   $('result').classList.remove('show');$('restart').classList.remove('show');
   $('machine').className='machine';stars(1);hideGauge();
