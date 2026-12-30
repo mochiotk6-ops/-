@@ -9,14 +9,12 @@
 <script>
 const symbols=['🍒','⭐','🔔','💎','👑','🔥','🎁'];let busy=false,total=0;const $=id=>document.getElementById(id);const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function pick(){return symbols[Math.floor(Math.random()*symbols.length)]}
-function result(){
-  // 配列は [左, 中央, 右]。リーチは左と右が揃う形にする。
-  const x=Math.random(),a=pick();
-  if(x<.075)return [a,a,a];
-  if(x<.34){let c=pick();while(c===a)c=pick();return [a,pick(),a]}
-  let b=pick(),c=pick();
-  while(b===a)b=pick();while(c===a||c===b)c=pick();
-  return [a,b,c];
+function pickDifferent(exclude){let v=pick();while(exclude.includes(v))v=pick();return v}
+function drawLeftRight(){
+  const left=pick();
+  // 左右は独立抽選。絵柄が一致した場合にリーチへ進む。
+  const right=pick();
+  return [left,right];
 }
 function setText(t,s){$('status').textContent=t;$('sub').textContent=s}
 function stars(n){$('stars').textContent='★'.repeat(n)+'☆'.repeat(5-n)}
@@ -27,68 +25,66 @@ function rain(){for(let i=0;i<38;i++){let e=document.createElement('span');e.cla
 async function spin(){
  if(busy)return;busy=true;hideGauge();total++;$('count').textContent='TOTAL '+total;$('spin').disabled=true;
  const m=$('machine');m.className='machine';stars(1);setText('いくぞ……','');
- const out=result();
- // リーチ判定前は従来の高速演出相当。停止順は左→右→中央。
+ const [left,right]=drawLeftRight();
+ // リールは左→右→中央の順。中央は演出の後に抽選する。
  for(let i=0;i<3;i++){$('r'+i).classList.add('spinning');$('r'+i).classList.remove('stopped');$('r'+i).querySelector('.symbol').textContent=pick()}
  await sleep(250);
- $('r0').classList.remove('spinning');$('r0').classList.add('stopped');$('r0').querySelector('.symbol').textContent=out[0];
+ $('r0').classList.remove('spinning');$('r0').classList.add('stopped');$('r0').querySelector('.symbol').textContent=left;
  await sleep(220);
- $('r2').classList.remove('spinning');$('r2').classList.add('stopped');$('r2').querySelector('.symbol').textContent=out[2];
- const reach=out[0]===out[2];
+ $('r2').classList.remove('spinning');$('r2').classList.add('stopped');$('r2').querySelector('.symbol').textContent=right;
+ const reach=left===right;
+ let center;
  if(reach){
-   // リーチ後は通常テンポ。初期色は青、チャンスアップ抽選は4回。
-   // 毎回まず金確定1%。それ以外は現在色に応じた通常昇格率で抽選。
-   // 通常昇格に当選した場合のみ、対象ルートで5%の飛び級抽選を行う。
    const tiers=[
-     {name:'青',cls:'tier-blue',prob:.50,stars:2},
-     {name:'紫',cls:'tier-purple',prob:.20,stars:3},
-     {name:'赤',cls:'tier-red',prob:.07,stars:4},
-     {name:'金',cls:'tier-gold',prob:0,stars:5}
+     {name:'青',cls:'tier-blue',prob:.40,hit:.05,stars:2},
+     {name:'紫',cls:'tier-purple',prob:.20,hit:.10,stars:3},
+     {name:'赤',cls:'tier-red',prob:.07,hit:.40,stars:4},
+     {name:'金',cls:'tier-gold',prob:0,hit:.80,stars:5}
    ];
-   let tier=0;
-   m.classList.add('reach','tier-blue');stars(2);updateGauge(0,tier);setText('リーチ！！','チャンスアップの可能性は4回！');flash();await sleep(650);
-   for(let attempt=1;attempt<=4;attempt++){
-     const current=tiers[tier];
-     setText(`${current.name}保留！`,`CHANCE UP ${attempt}/4　昇格を祈れ……！`);
-     await sleep(650);
-     let outcome='stay';
-     if(tier<3 && Math.random()<.01){
-       tier=3; outcome='gold';
-     }else if(tier<3 && Math.random()<current.prob){
-       // 飛び級は通常昇格当選後の追加抽選。青→赤、赤→金のみ。
-       if((tier===0 || tier===2) && Math.random()<.05){
-         tier= tier===0 ? 2 : 3;
-         outcome='jump';
+   m.className='machine reach';
+   setText('リーチ！！','中央リールに注目……');flash();await sleep(650);
+   // リーチからチャンスアップへ進む確率は60%。非突入時の当選率は3%。
+   const entersChanceUp=Math.random()<.60;
+   let finalHitRate=.03;
+   if(entersChanceUp){
+     let tier=0;
+     m.className='machine tier-blue';stars(2);updateGauge(0,tier);
+     setText('チャンスアップ突入！！','青からスタート！全4回の昇格抽選');await sleep(650);
+     for(let attempt=1;attempt<=4;attempt++){
+       const current=tiers[tier];
+       setText(`${current.name}保留！`,`CHANCE UP ${attempt}/4　昇格を祈れ……！`);
+       await sleep(650);
+       let outcome='stay';
+       // 金確定は各回1%。金到達済みなら抽選しない。
+       if(tier<3 && Math.random()<.01){tier=3;outcome='gold';}
+       else if(tier<3 && Math.random()<current.prob){
+         // 通常昇格当選後に5%で飛び級。対象は青→赤、赤→金。
+         if((tier===0 || tier===2) && Math.random()<.05){tier=tier===0?2:3;outcome='jump';}
+         else {tier++;outcome='upgrade';}
+       }
+       const next=tiers[tier];
+       updateGauge(attempt,tier);
+       if(outcome!=='stay'){
+         m.className=`machine ${next.cls}`;stars(next.stars);
+         const label=outcome==='gold'?'金確定！！':outcome==='jump'?'飛び級！！':`${next.name}に昇格！！`;
+         setText(label,`CHANCE UP ${attempt}/4　現在：${next.name}`);flash();await sleep(850);
        }else{
-         tier++;
-         outcome='upgrade';
+         setText('昇格せず……',`CHANCE UP ${attempt}/4　現在：${next.name}　まだチャンスはある！`);await sleep(650);
        }
      }
-     // 成功・失敗にかかわらず、抽選1回につきゲージを必ず1マス進める。
-     const next=tiers[tier];
-     updateGauge(attempt,tier);
-     if(outcome!=='stay'){
-       m.className=`machine ${next.cls}`;
-       stars(next.stars);
-       const label=outcome==='gold'?'金確定！！':outcome==='jump'?'飛び級！！':`${next.name}に昇格！！`;
-       setText(label,`CHANCE UP ${attempt}/4　現在：${next.name}`);
-       flash();
-       await sleep(850);
-     }else{
-       setText('昇格せず……',`CHANCE UP ${attempt}/4　現在：${next.name}　まだチャンスはある！`);
-       await sleep(650);
-     }
+     finalHitRate=tiers[tier].hit;
+     const finalTier=tiers[tier];updateGauge(4,tier);m.className=`machine ${finalTier.cls}`;stars(finalTier.stars);
+     setText(`${finalTier.name}リーチ！！`,'チャンスアップ終了！中央リールの結果は……');await sleep(700);
+   }else{
+     setText('通常リーチ','チャンスアップなし。期待度は通常のまま……');await sleep(700);
    }
-   const finalTier=tiers[tier];
-   updateGauge(4,tier);
-   m.className=`machine ${finalTier.cls}`;
-   stars(finalTier.stars);
-   setText(`${finalTier.name}リーチ！！`,'最後のチャンスアップ終了！運命の停止へ……');
-   await sleep(700);
+   // チャンスアップ終了後、色ごとの当選率で中央リールを決定。
+   center=Math.random()<finalHitRate?left:pickDifferent([left]);
  }else{
    await sleep(220);
+   center=pickDifferent([left,right]);
  }
- $('r1').classList.remove('spinning');$('r1').classList.add('stopped');$('r1').querySelector('.symbol').textContent=out[1];
+ $('r1').classList.remove('spinning');$('r1').classList.add('stopped');$('r1').querySelector('.symbol').textContent=center;
  await sleep(500);
  const win=out[0]===out[1]&&out[1]===out[2];
  if(win){m.className='machine win';stars(5);setText('大当たり！！！！','最高。脳汁演出発生！！');flash();rain();}
