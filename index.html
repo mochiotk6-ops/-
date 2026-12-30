@@ -64,8 +64,10 @@ async function spin(){
          outcome='upgrade';
        }
      }
+     // 成功・失敗にかかわらず、抽選1回につきゲージを必ず1マス進める。
+     const next=tiers[tier];
+     updateGauge(attempt,tier);
      if(outcome!=='stay'){
-       const next=tiers[tier];
        m.className=`machine ${next.cls}`;
        stars(next.stars);
        const label=outcome==='gold'?'金確定！！':outcome==='jump'?'飛び級！！':`${next.name}に昇格！！`;
@@ -73,7 +75,7 @@ async function spin(){
        flash();
        await sleep(850);
      }else{
-       setText('昇格せず……',`CHANCE UP ${attempt}/4　現在：${current.name}　まだチャンスはある！`);
+       setText('昇格せず……',`CHANCE UP ${attempt}/4　現在：${next.name}　まだチャンスはある！`);
        await sleep(650);
      }
    }
