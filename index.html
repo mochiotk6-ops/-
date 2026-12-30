@@ -105,6 +105,11 @@ async function spin(){
       // 通常リーチのハズレから40%でチャンスアップ演出へ復活。
       if(center!==left && Math.random()<.40){
         setText('まだ終わらない！','チャンスアップ復活！！');flash();await sleep(650);
+        // 復活演出でも中央リールを再び回転させ、チャンスアップ中は回転を継続。
+        const centerReel=$('r1');
+        centerReel.classList.remove('stopped');
+        centerReel.classList.add('spinning');
+        centerReel.querySelector('.symbol').textContent=pick();
         finalHitRate=await runChanceUp(m,tiers);
         enteredChanceUp=true;chanceCount++;
       }
