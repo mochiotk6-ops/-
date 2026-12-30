@@ -23,8 +23,15 @@ function hideGauge(){$('chanceGauge').classList.remove('show');[...$('gaugeTrack
 function flash(){ $('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go')}
 function rain(){for(let i=0;i<38;i++){let e=document.createElement('span');e.className='coin';e.textContent=Math.random()>.35?'🪙':'✨';e.style.left=Math.random()*100+'%';e.style.animationDelay=Math.random()*.8+'s';$('coins').append(e);setTimeout(()=>e.remove(),2700)}}
 async function spin(){
- if(busy)return;busy=true;hideGauge();total++;$('count').textContent='TOTAL '+total;$('spin').disabled=true;
+ if(busy)return;
+ busy=true;
+ const spinButton=$('spin');
+ spinButton.disabled=true;
+ spinButton.setAttribute('aria-busy','true');
  try {
+ hideGauge();
+ total++;
+ $('count').textContent='TOTAL '+total;
  const m=$('machine');m.className='machine';stars(1);setText('いくぞ……','');
  const [left,right]=drawLeftRight();
  // リールは左→右→中央の順。中央は演出の後に抽選する。
@@ -96,8 +103,25 @@ async function spin(){
    console.error('DOPA SLOT spin error:', error);
    setText('エラーが発生しました','SPINを押してもう一度遊べます');
  } finally {
-   hideGauge();busy=false;$('spin').disabled=false;
+   // どの結果・エラー経路でも必ず次の抽選を受け付ける。
+   hideGauge();
+   busy=false;
+   spinButton.disabled=false;
+   spinButton.removeAttribute('aria-busy');
  }
 }
-$('spin').addEventListener('click',spin);
+$('spin').addEventListener('click', () => {
+  if (!busy) void spin();
+});
+// 予期しない実行時エラーでボタンがロックされた場合の復旧策。
+window.addEventListener('error', () => {
+  busy=false;
+  const button=$('spin');
+  if(button){button.disabled=false;button.removeAttribute('aria-busy');}
+});
+window.addEventListener('unhandledrejection', () => {
+  busy=false;
+  const button=$('spin');
+  if(button){button.disabled=false;button.removeAttribute('aria-busy');}
+});
 </script></body></html>
