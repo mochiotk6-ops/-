@@ -125,7 +125,7 @@ async function closeDoor(){
   door.classList.add('fade-out');await sleep(350);
   door.classList.remove('active','fade-out');$('eventDisplay').classList.remove('door-opening','cu-background','red-background');
 }
-async function forceDoorOpen(){await animateDoor(1,1250,true);$('eventDoor').classList.add('fade-out');}
+async function forceDoorOpen(redBackground=false){await animateDoor(1,1250,true,redBackground);$('eventDoor').classList.add('fade-out');}
 function stars(n){$('stars').textContent='★'.repeat(n)+'☆'.repeat(5-n)}
 function updateGauge(filled,tier){const colors=['#438cff','#ad55ff','#ff3d31','#ffd83d','linear-gradient(90deg,#ff3b3b,#ff9b27,#ffe83d,#42e879,#438cff,#ad55ff)'];$('chanceGauge').classList.add('show');$('gaugeCount').textContent=`${filled} / 4`;$('chanceGauge').style.setProperty('--gauge-color',colors[tier]);[...$('gaugeTrack').children].forEach((cell,i)=>cell.classList.toggle('filled',i<filled));}
 function hideGauge(){$('chanceGauge').classList.remove('show');[...$('gaugeTrack').children].forEach(cell=>cell.classList.remove('filled'));$('gaugeCount').textContent='0 / 4';}
@@ -223,13 +223,13 @@ async function spin(){
       // 通常リーチのハズレから40%でチャンスアップ演出へ復活。
       if(center!==left && Math.random()<.40){
         resetDoor();showDisplayMessage('まだ終わらない！');setText('まだ終わらない！','チャンスアップ復活！！');flash();
-        await forceDoorOpen();
+        await forceDoorOpen(redBackgroundSelected);
         // 復活演出でも中央リールを再び回転させ、チャンスアップ中は回転を継続。
         const centerReel=$('r1');
         centerReel.classList.remove('stopped');
         centerReel.classList.add('spinning');
         centerReel.querySelector('.symbol').textContent=pick();
-        finalHitRate=await runChanceUp(m,tiers);
+        finalHitRate=await runChanceUp(m,tiers,redBackgroundSelected?2:0);
         enteredChanceUp=true;chanceCount++;
       }
     }
