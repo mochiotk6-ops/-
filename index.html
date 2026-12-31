@@ -17,7 +17,16 @@
 .pre-read-shooting:before{top:20%;left:55%}.pre-read-shooting:after{top:62%;left:8%;animation-delay:-.55s}
 @keyframes preReadMeteor{0%{translate:80px -35px;opacity:0}20%{opacity:1}100%{translate:-150px 65px;opacity:0}}
 .pre-read-text{font-size:clamp(38px,12vw,64px);font-weight:1000;color:#fff;text-shadow:0 0 8px #fff,0 0 20px #ffcf33,3px 4px #4a1769;animation:preReadText .65s ease-in-out infinite alternate}
-@keyframes preReadText{to{transform:scale(1.12);filter:brightness(1.5)}}</style></head><body><div class="app"><div class="machine" id="machine"><div class="reels"><div class="reel" id="r0"><div class="symbol">🍒</div></div><div class="reel" id="r1"><div class="symbol">⭐</div></div><div class="reel" id="r2"><div class="symbol">🔔</div></div></div></div><div class="cutin-space" id="eventDisplay"><div class="event-door" id="eventDoor" aria-hidden="true"><div class="door-panel left" id="doorLeft"></div><div class="door-panel right" id="doorRight"></div></div><div class="cutin-message" id="eventMessage" aria-live="polite"></div></div><div class="status" id="status">運命の1回転。</div><div class="sub" id="sub">ボタンを押して抽選開始</div><div class="chance-gauge" id="chanceGauge"><div class="gauge-head"><span>CHANCE UP</span><span id="gaugeCount">0 / 4</span></div><div class="gauge-track" id="gaugeTrack"><span class="gauge-cell"></span><span class="gauge-cell"></span><span class="gauge-cell"></span><span class="gauge-cell"></span></div></div><div class="controls"><button class="btn" id="spin">SPIN</button></div><div class="result" id="result"><div class="result-title">🎉 GAME OVER 🎉</div><div class="result-main"><div class="result-main-label">TOTAL ROTATIONS / 回転数</div><div class="result-main-value" id="resultTotal">0</div></div><div class="result-grid"><div class="result-item"><span>リーチ回数</span><b id="resultReach">0</b></div><div class="result-item"><span>チャンスアップ突入回数</span><b id="resultChance">0</b></div><div class="result-item" style="grid-column:1/-1"><span>RUSH突入回数</span><b id="resultRush">0</b></div></div></div><button class="restart" id="restart">↻ RESTART</button><div class="meter"><span>CHANCE</span><span class="stars" id="stars">★☆☆☆☆</span><span id="count">TOTAL 0</span></div><div class="small">演出を楽しむための無料デモ・ゲーム内通貨なし</div></div><div class="flash" id="flash"></div><div class="coins" id="coins"></div>
+@keyframes preReadText{to{transform:scale(1.12);filter:brightness(1.5)}}
+/* 強先読み：赤文字と青い炎 */
+.pre-read-layer.strong{z-index:5}
+.pre-read-strong-text{position:relative;z-index:2;font-size:clamp(42px,13vw,70px);font-weight:1000;letter-spacing:2px;color:#ff2929;-webkit-text-stroke:1px #fff;text-shadow:0 0 5px #fff,0 0 12px #ff3434,0 0 28px #ff0000,4px 5px 0 #390000;animation:strongTextPulse .55s ease-in-out infinite alternate}
+@keyframes strongTextPulse{to{transform:scale(1.1);filter:brightness(1.45)}}
+.pre-read-flames{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#168eff88 0%,#0754d455 38%,transparent 72%)}
+.pre-read-flames:before,.pre-read-flames:after{content:"";position:absolute;left:-12%;right:-12%;bottom:-18%;height:100%;background:radial-gradient(ellipse 8% 38% at 8% 88%,#a8f5ff 0 25%,#168cff 55%,transparent 76%),radial-gradient(ellipse 10% 48% at 23% 92%,#d5ffff 0 18%,#087bff 54%,transparent 76%),radial-gradient(ellipse 9% 42% at 40% 90%,#9beaff 0 20%,#075de8 56%,transparent 76%),radial-gradient(ellipse 11% 50% at 59% 94%,#d5ffff 0 18%,#087bff 55%,transparent 76%),radial-gradient(ellipse 9% 44% at 78% 91%,#9beaff 0 20%,#075de8 56%,transparent 76%),radial-gradient(ellipse 12% 48% at 94% 92%,#d5ffff 0 18%,#087bff 55%,transparent 76%);filter:blur(2px) drop-shadow(0 0 9px #168cff);animation:blueFlameRise .85s ease-in-out infinite alternate}
+.pre-read-flames:after{opacity:.75;transform:scaleX(-1);animation-duration:1.15s;animation-delay:-.5s;filter:blur(5px) drop-shadow(0 0 14px #55dfff)}
+@keyframes blueFlameRise{0%{transform:translateY(12%) scaleX(.96);background-position:0 10px}100%{transform:translateY(-8%) scaleX(1.04);background-position:0 -18px}}
+</style></head><body><div class="app"><div class="machine" id="machine"><div class="reels"><div class="reel" id="r0"><div class="symbol">🍒</div></div><div class="reel" id="r1"><div class="symbol">⭐</div></div><div class="reel" id="r2"><div class="symbol">🔔</div></div></div></div><div class="cutin-space" id="eventDisplay"><div class="event-door" id="eventDoor" aria-hidden="true"><div class="door-panel left" id="doorLeft"></div><div class="door-panel right" id="doorRight"></div></div><div class="cutin-message" id="eventMessage" aria-live="polite"></div></div><div class="status" id="status">運命の1回転。</div><div class="sub" id="sub">ボタンを押して抽選開始</div><div class="chance-gauge" id="chanceGauge"><div class="gauge-head"><span>CHANCE UP</span><span id="gaugeCount">0 / 4</span></div><div class="gauge-track" id="gaugeTrack"><span class="gauge-cell"></span><span class="gauge-cell"></span><span class="gauge-cell"></span><span class="gauge-cell"></span></div></div><div class="controls"><button class="btn" id="spin">SPIN</button></div><div class="result" id="result"><div class="result-title">🎉 GAME OVER 🎉</div><div class="result-main"><div class="result-main-label">TOTAL ROTATIONS / 回転数</div><div class="result-main-value" id="resultTotal">0</div></div><div class="result-grid"><div class="result-item"><span>リーチ回数</span><b id="resultReach">0</b></div><div class="result-item"><span>チャンスアップ突入回数</span><b id="resultChance">0</b></div><div class="result-item" style="grid-column:1/-1"><span>RUSH突入回数</span><b id="resultRush">0</b></div></div></div><button class="restart" id="restart">↻ RESTART</button><div class="meter"><span>CHANCE</span><span class="stars" id="stars">★☆☆☆☆</span><span id="count">TOTAL 0</span></div><div class="small">演出を楽しむための無料デモ・ゲーム内通貨なし</div></div><div class="flash" id="flash"></div><div class="coins" id="coins"></div>
 <script>
 const symbols=['🍒','⭐','🔔','💎','👑','🔥','🎁'];let busy=false,total=0,rushActive=false,rushEntryPending=false,gameOver=false;
 let reachCount=0,chanceCount=0,rushEntryCount=0;let normalOutcomeQueue=[];let preReadRemaining=0;const $=id=>document.getElementById(id);const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -35,17 +44,21 @@ function takeNormalOutcome(){fillNormalQueue();const outcome=normalOutcomeQueue.
 function clearPreRead(){preReadRemaining=0;const layer=$('preReadLayer');if(layer)layer.remove()}
 function startPreRead(){
   const reachWithinThree=normalOutcomeQueue.slice(0,3).some(([left,right])=>left===right);
-  // 発生率は約30%。先読み発生時の3回転以内リーチ期待度は20%。
-  // 3回転以内にリーチありなら約16.2%、なしなら約38.1%で先読みを出す。
-  const signalChance=reachWithinThree?0.1620472441:0.3811111111;
-  if(Math.random()>=signalChance)return;
-  const types=['frame','rays','shooting','text'];
-  const type=types[Math.floor(Math.random()*types.length)];
-  const layer=document.createElement('div');layer.id='preReadLayer';layer.className='pre-read-layer';
+  // 先読み全体の発生率は約30%。通常先読みは期待度20%(発生率25%)、強先読みは期待度50%(発生率5%)。
+  // 3回転以内にリーチあり／なしの場合の条件付き発生率を分け、通常抽選の確率は変えない。
+  const roll=Math.random();
+  const strongChance=reachWithinThree?0.067520:0.039699;
+  const normalChance=reachWithinThree?0.135040:0.317590;
+  let type;
+  if(roll<strongChance)type='strong';
+  else if(roll<strongChance+normalChance){const types=['frame','rays','shooting','text'];type=types[Math.floor(Math.random()*types.length)];}
+  else return;
+  const layer=document.createElement('div');layer.id='preReadLayer';layer.className='pre-read-layer'+(type==='strong'?' strong':'');
   if(type==='frame'){const e=document.createElement('div');e.className='pre-read-frame';layer.append(e)}
   else if(type==='rays'){const e=document.createElement('div');e.className='pre-read-rays';layer.append(e)}
   else if(type==='shooting'){const e=document.createElement('div');e.className='pre-read-shooting';layer.append(e)}
-  else{const e=document.createElement('div');e.className='pre-read-text';e.textContent='くる…';layer.append(e)}
+  else if(type==='text'){const e=document.createElement('div');e.className='pre-read-text';e.textContent='くる…';layer.append(e)}
+  else{const flames=document.createElement('div');flames.className='pre-read-flames';const label=document.createElement('div');label.className='pre-read-strong-text';label.textContent='くる…';layer.append(flames,label)}
   $('eventDisplay').append(layer);preReadRemaining=3;
 }
 function setText(t,s){$('status').textContent=t;$('sub').textContent=s}
