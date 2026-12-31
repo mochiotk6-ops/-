@@ -58,7 +58,11 @@ function startPreRead(){
   else if(type==='rays'){const e=document.createElement('div');e.className='pre-read-rays';layer.append(e)}
   else if(type==='shooting'){const e=document.createElement('div');e.className='pre-read-shooting';layer.append(e)}
   else if(type==='text'){const e=document.createElement('div');e.className='pre-read-text';e.textContent='くる…';layer.append(e)}
-  else{const flames=document.createElement('div');flames.className='pre-read-flames';const label=document.createElement('div');label.className='pre-read-strong-text';label.textContent='くる…';layer.append(flames,label)}
+  else if(type==='strong'){
+    // 強先読みも2演出のうち1つだけを選び、赤文字と青い炎を重ねない。
+    if(Math.random()<.5){const label=document.createElement('div');label.className='pre-read-strong-text';label.textContent='くる…';layer.append(label)}
+    else{const flames=document.createElement('div');flames.className='pre-read-flames';layer.append(flames)}
+  }
   $('eventDisplay').append(layer);preReadRemaining=3;
 }
 function setText(t,s){$('status').textContent=t;$('sub').textContent=s}
