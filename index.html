@@ -37,6 +37,14 @@
 .pre-read-meteors{position:absolute;inset:0;z-index:1;overflow:hidden}
 .pre-read-meteor{position:absolute;width:34%;height:2px;background:linear-gradient(90deg,transparent,#b9f5ff 45%,#fff);box-shadow:0 0 7px #8eeeff,0 0 15px #268dff;transform:rotate(-28deg);animation:meteorSweep var(--duration,1.1s) linear infinite;animation-delay:var(--delay,0s);opacity:0}
 @keyframes meteorSweep{0%{transform:translate(55vw,-25vh) rotate(-28deg);opacity:0}12%{opacity:1}85%{opacity:.9}100%{transform:translate(-75vw,75vh) rotate(-28deg);opacity:0}}
+/* 赤背景先読み：赤い枠点滅＋赤みがかったアナログノイズ */
+.pre-read-layer.red-noise{z-index:7;background:rgba(80,0,8,.12)}
+.pre-read-red-frame{position:absolute;inset:0;border:8px solid #ff172d;box-shadow:inset 0 0 20px #ff172d,0 0 8px #fff,0 0 24px #ff102b;animation:redFrameBlink .34s steps(2,end) infinite alternate}
+@keyframes redFrameBlink{from{opacity:.3;filter:brightness(.8)}to{opacity:1;filter:brightness(2)}}
+.pre-read-red-static{position:absolute;inset:0;opacity:.5;mix-blend-mode:screen;background:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,30,45,.22) 0 2px,rgba(0,0,0,.16) 2px 4px),url("data:image/svg+xml,%3Csvg viewBox='0 0 180 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");animation:redStatic .13s steps(2,end) infinite}
+.pre-read-red-static:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0 38%,rgba(255,30,45,.22) 42%,transparent 48% 100%);animation:redScan 1.1s linear infinite}
+@keyframes redStatic{0%{transform:translate(0,0);filter:hue-rotate(0deg)}25%{transform:translate(-2px,1px);filter:hue-rotate(-12deg)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,-2px);filter:contrast(1.5)}100%{transform:translate(1px,2px)}}
+@keyframes redScan{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
 </style></head><body><div class="app"><div class="machine" id="machine"><div class="reels"><div class="reel" id="r0"><div class="symbol">🍒</div></div><div class="reel" id="r1"><div class="symbol">⭐</div></div><div class="reel" id="r2"><div class="symbol">🔔</div></div></div></div><div class="cutin-space" id="eventDisplay"><div class="event-door" id="eventDoor" aria-hidden="true"><div class="door-panel left" id="doorLeft"></div><div class="door-panel right" id="doorRight"></div></div><div class="cutin-message" id="eventMessage" aria-live="polite"></div></div><div class="status" id="status">運命の1回転。</div><div class="sub" id="sub">ボタンを押して抽選開始</div><div class="chance-gauge" id="chanceGauge"><div class="gauge-head"><span>CHANCE UP</span><span id="gaugeCount">0 / 4</span></div><div class="gauge-track" id="gaugeTrack"><span class="gauge-cell"></span><span class="gauge-cell"></span><span class="gauge-cell"></span><span class="gauge-cell"></span></div></div><div class="controls"><button class="btn" id="spin">SPIN</button></div><div class="result" id="result"><div class="result-title">🎉 GAME OVER 🎉</div><div class="result-main"><div class="result-main-label">TOTAL ROTATIONS / 回転数</div><div class="result-main-value" id="resultTotal">0</div></div><div class="result-grid"><div class="result-item"><span>リーチ回数</span><b id="resultReach">0</b></div><div class="result-item"><span>チャンスアップ突入回数</span><b id="resultChance">0</b></div><div class="result-item" style="grid-column:1/-1"><span>RUSH突入回数</span><b id="resultRush">0</b></div></div></div><button class="restart" id="restart">↻ RESTART</button><div class="meter"><span>CHANCE</span><span class="stars" id="stars">★☆☆☆☆</span><span id="count">TOTAL 0</span></div><div class="small">演出を楽しむための無料デモ・ゲーム内通貨なし</div></div><div class="flash" id="flash"></div><div class="coins" id="coins"></div>
 <script>
 const symbols=['🍒','⭐','🔔','💎','👑','🔥','🎁'];let busy=false,total=0,rushActive=false,rushEntryPending=false,gameOver=false;
@@ -59,13 +67,27 @@ function startPreRead(){
   const superChance=reachWithinThree?0.010800:0.001588;
   const normalChance=reachWithinThree?0.135040/(1-superChance):0.317590/(1-superChance);
   const strongChance=reachWithinThree?0.067520/(1-superChance):0.039699/(1-superChance);
-  const roll=Math.random();
+  // 赤背景先読みは全体出現率約1%、3回転以内のリーチ期待度50%。既存先読みとは排他的。
+  const reachProbability=1-Math.pow(6/7,3);
+  const redNoiseChance=reachWithinThree?0.01/(2*reachProbability):0.01/(2*(1-reachProbability));
+  let roll=Math.random();
   let type;
-  if(roll<superChance)type='super';
-  else if(roll<superChance+strongChance)type='strong';
-  else if(roll<superChance+strongChance+normalChance){const types=['frame','rays','shooting','text'];type=types[Math.floor(Math.random()*types.length)];}
-  else return;
-  const layer=document.createElement('div');layer.id='preReadLayer';layer.className='pre-read-layer'+(type==='strong'?' strong':type==='super'?' super':'');
+  if(roll<redNoiseChance)type='red-noise';
+  else{
+    roll=(roll-redNoiseChance)/(1-redNoiseChance);
+    if(roll<superChance)type='super';
+    else if(roll<superChance+strongChance)type='strong';
+    else if(roll<superChance+strongChance+normalChance){const types=['frame','rays','shooting','text'];type=types[Math.floor(Math.random()*types.length)];}
+    else return;
+  }
+  const layer=document.createElement('div');layer.id='preReadLayer';layer.className='pre-read-layer'+(type==='strong'?' strong':type==='super'?' super':type==='red-noise'?' red-noise':'');
+  if(type==='red-noise'){
+    // 赤背景先読みは2パターンから必ず片方だけを選ぶ。枠点滅とノイズは重ねない。
+    const effect=document.createElement('div');
+    if(Math.random()<.5) effect.className='pre-read-red-frame';
+    else effect.className='pre-read-red-static';
+    layer.append(effect);
+  }
   if(type==='frame'){const e=document.createElement('div');e.className='pre-read-frame';layer.append(e)}
   else if(type==='rays'){const e=document.createElement('div');e.className='pre-read-rays';layer.append(e)}
   else if(type==='shooting'){const e=document.createElement('div');e.className='pre-read-shooting';layer.append(e)}
