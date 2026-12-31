@@ -22,15 +22,21 @@
 .pre-read-layer.strong{z-index:5}
 .pre-read-strong-text{position:relative;z-index:2;font-size:clamp(42px,13vw,70px);font-weight:1000;letter-spacing:2px;color:#ff2929;-webkit-text-stroke:1px #fff;text-shadow:0 0 5px #fff,0 0 12px #ff3434,0 0 28px #ff0000,4px 5px 0 #390000;animation:strongTextPulse .55s ease-in-out infinite alternate}
 @keyframes strongTextPulse{to{transform:scale(1.1);filter:brightness(1.45)}}
-/* CSSで生成するCG風の青い炎。複数の炎舌を別々に揺らして自然な燃焼を表現 */
-.pre-read-flames{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 100%,#168effb8 0%,#0754d477 34%,#03112c22 72%,transparent 100%)}
-.pre-read-flames:before{content:"";position:absolute;left:-15%;right:-15%;bottom:-24%;height:72%;background:radial-gradient(ellipse at 50% 100%,#d8ffff 0%,#54dfff 12%,#087bff 38%,#0642b8 62%,transparent 76%);filter:blur(13px);opacity:.9;animation:flameGlow .7s ease-in-out infinite alternate}
-.pre-read-flames:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#006eff33,transparent 55%);mix-blend-mode:screen;pointer-events:none}
-.flame-tongue{position:absolute;bottom:-9%;left:var(--x);width:var(--w);height:var(--h);transform-origin:50% 100%;border-radius:70% 30% 55% 45% / 70% 55% 45% 30%;clip-path:polygon(50% 0%,61% 18%,58% 33%,83% 48%,75% 67%,100% 84%,79% 100%,18% 100%,0 83%,25% 64%,17% 48%,42% 31%,39% 16%);background:linear-gradient(90deg,#0645c9 0%,#087dff 24%,#42caff 48%,#d8ffff 56%,#168cff 77%,#0638a5 100%);filter:drop-shadow(0 0 7px #168cff) drop-shadow(0 0 13px #38caff);opacity:var(--alpha);animation:flameDance var(--duration) ease-in-out var(--delay) infinite alternate}
-.flame-tongue:nth-child(3n){background:linear-gradient(90deg,#0537a8,#087cff 30%,#a6f5ff 52%,#168cff 75%,#041f78);filter:blur(1px) drop-shadow(0 0 12px #26aaff)}
-.flame-tongue:nth-child(4n){border-radius:45% 65% 35% 60% / 60% 45% 65% 40%;}
-@keyframes flameDance{0%{transform:translate3d(var(--drift),5%,0) rotate(-7deg) scaleX(.72) scaleY(.78);opacity:calc(var(--alpha)*.65)}35%{transform:translate3d(calc(var(--drift)*-.5),-8%,0) rotate(5deg) scaleX(1.12) scaleY(1.08)}70%{transform:translate3d(var(--drift),-17%,0) rotate(-4deg) scaleX(.86) scaleY(1.2)}100%{transform:translate3d(calc(var(--drift)*-.7),-25%,0) rotate(8deg) scaleX(1.04) scaleY(.94);opacity:var(--alpha)}}
-@keyframes flameGlow{from{transform:scaleX(.88);filter:blur(15px) brightness(.85)}to{transform:scaleX(1.12);filter:blur(10px) brightness(1.5)}}
+.pre-read-flames{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#168eff88 0%,#0754d455 38%,transparent 72%)}
+.pre-read-flames:before,.pre-read-flames:after{content:"";position:absolute;left:-12%;right:-12%;bottom:-18%;height:100%;background:radial-gradient(ellipse 8% 38% at 8% 88%,#a8f5ff 0 25%,#168cff 55%,transparent 76%),radial-gradient(ellipse 10% 48% at 23% 92%,#d5ffff 0 18%,#087bff 54%,transparent 76%),radial-gradient(ellipse 9% 42% at 40% 90%,#9beaff 0 20%,#075de8 56%,transparent 76%),radial-gradient(ellipse 11% 50% at 59% 94%,#d5ffff 0 18%,#087bff 55%,transparent 76%),radial-gradient(ellipse 9% 44% at 78% 91%,#9beaff 0 20%,#075de8 56%,transparent 76%),radial-gradient(ellipse 12% 48% at 94% 92%,#d5ffff 0 18%,#087bff 55%,transparent 76%);filter:blur(2px) drop-shadow(0 0 9px #168cff);animation:blueFlameRise .85s ease-in-out infinite alternate}
+.pre-read-flames:after{opacity:.75;transform:scaleX(-1);animation-duration:1.15s;animation-delay:-.5s;filter:blur(5px) drop-shadow(0 0 14px #55dfff)}
+@keyframes blueFlameRise{0%{transform:translateY(12%) scaleX(.96);background-position:0 10px}100%{transform:translateY(-8%) scaleX(1.04);background-position:0 -18px}}
+/* 最上位先読み：電流と流星群 */
+.pre-read-layer.super{z-index:6;background:linear-gradient(180deg,#02081722,#07132b44)}
+.pre-read-question{position:relative;z-index:4;font-size:clamp(42px,13vw,70px);font-weight:1000;letter-spacing:2px;color:#fff;text-shadow:0 0 8px #fff,0 0 20px #72dfff,0 0 36px #167dff,4px 5px 0 #071a4c;animation:questionPulse .5s ease-in-out infinite alternate}
+@keyframes questionPulse{to{transform:scale(1.1);filter:brightness(1.5)}}
+.pre-read-electric{position:absolute;inset:0;z-index:2;overflow:hidden}
+.pre-read-electric:before,.pre-read-electric:after{content:"";position:absolute;top:-8%;bottom:-8%;width:24%;background:repeating-linear-gradient(166deg,transparent 0 13px,#9cf7ff 14px 16px,transparent 17px 29px,#238bff 30px 32px,transparent 33px 47px);filter:drop-shadow(0 0 5px #8eeeff) drop-shadow(0 0 12px #147bff);opacity:.9;animation:electricFlicker .12s steps(2,end) infinite alternate}
+.pre-read-electric:before{left:-12%;transform:skewX(-12deg)}.pre-read-electric:after{right:-12%;transform:scaleX(-1) skewX(-12deg);animation-delay:-.07s}
+@keyframes electricFlicker{0%{opacity:.35;filter:brightness(.8)}100%{opacity:1;filter:brightness(2.1)}}
+.pre-read-meteors{position:absolute;inset:0;z-index:1;overflow:hidden}
+.pre-read-meteor{position:absolute;width:34%;height:2px;background:linear-gradient(90deg,transparent,#b9f5ff 45%,#fff);box-shadow:0 0 7px #8eeeff,0 0 15px #268dff;transform:rotate(-28deg);animation:meteorSweep var(--duration,1.1s) linear infinite;animation-delay:var(--delay,0s);opacity:0}
+@keyframes meteorSweep{0%{transform:translate(55vw,-25vh) rotate(-28deg);opacity:0}12%{opacity:1}85%{opacity:.9}100%{transform:translate(-75vw,75vh) rotate(-28deg);opacity:0}}
 </style></head><body><div class="app"><div class="machine" id="machine"><div class="reels"><div class="reel" id="r0"><div class="symbol">🍒</div></div><div class="reel" id="r1"><div class="symbol">⭐</div></div><div class="reel" id="r2"><div class="symbol">🔔</div></div></div></div><div class="cutin-space" id="eventDisplay"><div class="event-door" id="eventDoor" aria-hidden="true"><div class="door-panel left" id="doorLeft"></div><div class="door-panel right" id="doorRight"></div></div><div class="cutin-message" id="eventMessage" aria-live="polite"></div></div><div class="status" id="status">運命の1回転。</div><div class="sub" id="sub">ボタンを押して抽選開始</div><div class="chance-gauge" id="chanceGauge"><div class="gauge-head"><span>CHANCE UP</span><span id="gaugeCount">0 / 4</span></div><div class="gauge-track" id="gaugeTrack"><span class="gauge-cell"></span><span class="gauge-cell"></span><span class="gauge-cell"></span><span class="gauge-cell"></span></div></div><div class="controls"><button class="btn" id="spin">SPIN</button></div><div class="result" id="result"><div class="result-title">🎉 GAME OVER 🎉</div><div class="result-main"><div class="result-main-label">TOTAL ROTATIONS / 回転数</div><div class="result-main-value" id="resultTotal">0</div></div><div class="result-grid"><div class="result-item"><span>リーチ回数</span><b id="resultReach">0</b></div><div class="result-item"><span>チャンスアップ突入回数</span><b id="resultChance">0</b></div><div class="result-item" style="grid-column:1/-1"><span>RUSH突入回数</span><b id="resultRush">0</b></div></div></div><button class="restart" id="restart">↻ RESTART</button><div class="meter"><span>CHANCE</span><span class="stars" id="stars">★☆☆☆☆</span><span id="count">TOTAL 0</span></div><div class="small">演出を楽しむための無料デモ・ゲーム内通貨なし</div></div><div class="flash" id="flash"></div><div class="coins" id="coins"></div>
 <script>
 const symbols=['🍒','⭐','🔔','💎','👑','🔥','🎁'];let busy=false,total=0,rushActive=false,rushEntryPending=false,gameOver=false;
@@ -49,16 +55,17 @@ function takeNormalOutcome(){fillNormalQueue();const outcome=normalOutcomeQueue.
 function clearPreRead(){preReadRemaining=0;const layer=$('preReadLayer');if(layer)layer.remove()}
 function startPreRead(){
   const reachWithinThree=normalOutcomeQueue.slice(0,3).some(([left,right])=>left===right);
-  // 先読み全体の発生率は約30%。通常先読みは期待度20%(発生率25%)、強先読みは期待度50%(発生率5%)。
-  // 3回転以内にリーチあり／なしの場合の条件付き発生率を分け、通常抽選の確率は変えない。
+  // 80%先読みは全体出現率約0.5%のプレミア演出。既存の20%・50%先読みの期待度と出現率は維持。
+  const superChance=reachWithinThree?0.010800:0.001588;
+  const normalChance=reachWithinThree?0.135040/(1-superChance):0.317590/(1-superChance);
+  const strongChance=reachWithinThree?0.067520/(1-superChance):0.039699/(1-superChance);
   const roll=Math.random();
-  const strongChance=reachWithinThree?0.067520:0.039699;
-  const normalChance=reachWithinThree?0.135040:0.317590;
   let type;
-  if(roll<strongChance)type='strong';
-  else if(roll<strongChance+normalChance){const types=['frame','rays','shooting','text'];type=types[Math.floor(Math.random()*types.length)];}
+  if(roll<superChance)type='super';
+  else if(roll<superChance+strongChance)type='strong';
+  else if(roll<superChance+strongChance+normalChance){const types=['frame','rays','shooting','text'];type=types[Math.floor(Math.random()*types.length)];}
   else return;
-  const layer=document.createElement('div');layer.id='preReadLayer';layer.className='pre-read-layer'+(type==='strong'?' strong':'');
+  const layer=document.createElement('div');layer.id='preReadLayer';layer.className='pre-read-layer'+(type==='strong'?' strong':type==='super'?' super':'');
   if(type==='frame'){const e=document.createElement('div');e.className='pre-read-frame';layer.append(e)}
   else if(type==='rays'){const e=document.createElement('div');e.className='pre-read-rays';layer.append(e)}
   else if(type==='shooting'){const e=document.createElement('div');e.className='pre-read-shooting';layer.append(e)}
@@ -66,21 +73,18 @@ function startPreRead(){
   else if(type==='strong'){
     // 強先読みも2演出のうち1つだけを選び、赤文字と青い炎を重ねない。
     if(Math.random()<.5){const label=document.createElement('div');label.className='pre-read-strong-text';label.textContent='くる…';layer.append(label)}
-    else{
-      const flames=document.createElement('div');flames.className='pre-read-flames';
-      // 炎の形状を複数生成し、それぞれ異なる速度・高さ・揺れ幅で動かす。
-      for(let i=0;i<19;i++){
-        const tongue=document.createElement('i');tongue.className='flame-tongue';
-        const x=(i/18*100-4)+(Math.random()*5-2.5);
-        const w=12+Math.random()*15, h=58+Math.random()*48;
-        tongue.style.setProperty('--x',x+'%');tongue.style.setProperty('--w',w+'%');
-        tongue.style.setProperty('--h',h+'%');tongue.style.setProperty('--alpha',(0.62+Math.random()*.38).toFixed(2));
-        tongue.style.setProperty('--duration',(0.48+Math.random()*.62).toFixed(2)+'s');
-        tongue.style.setProperty('--delay',(-Math.random()*1.2).toFixed(2)+'s');
-        tongue.style.setProperty('--drift',(Math.random()*34-17).toFixed(1)+'px');
-        flames.append(tongue);
-      }
-      layer.append(flames);
+    else{const flames=document.createElement('div');flames.className='pre-read-flames';layer.append(flames)}
+  }else if(type==='super'){
+    // 80%先読みは3パターンから1つだけを選択。文字・電流・流星群は絶対に重ねない。
+    const pattern=Math.floor(Math.random()*3);
+    if(pattern===0){
+      const label=document.createElement('div');label.className='pre-read-question';label.textContent='リーチ？';layer.append(label);
+    }else if(pattern===1){
+      const electric=document.createElement('div');electric.className='pre-read-electric';layer.append(electric);
+    }else{
+      const meteors=document.createElement('div');meteors.className='pre-read-meteors';
+      for(let i=0;i<9;i++){const meteor=document.createElement('i');meteor.className='pre-read-meteor';meteor.style.top=(Math.random()*85)+'%';meteor.style.left=(Math.random()*90)+'%';meteor.style.setProperty('--duration',(0.8+Math.random()*1.1)+'s');meteor.style.setProperty('--delay',(-Math.random()*2)+'s');meteors.append(meteor)}
+      layer.append(meteors);
     }
   }
   $('eventDisplay').append(layer);preReadRemaining=3;
