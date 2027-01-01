@@ -72,7 +72,9 @@
 @keyframes secondRays{to{transform:rotate(360deg)}}
 .second-cu-shade{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .22s;z-index:2}
 .second-cu-scene.judging .second-cu-shade{opacity:.72}
-.second-cu-orb{position:relative;z-index:3;width:clamp(116px,34vw,176px);height:clamp(116px,34vw,176px);border-radius:50%;display:grid;place-items:center;font-size:clamp(62px,19vw,100px);font-weight:1000;color:white;background:radial-gradient(circle at 32% 25%,#fff,var(--orb) 32%,#071326 78%);border:5px solid #e8f8ff;box-shadow:0 0 18px var(--orb),0 0 42px var(--orb),inset 0 0 24px #fff8;text-shadow:0 3px 8px #000;transform:scale(1);}
+.second-cu-orb{position:relative;z-index:3;width:clamp(170px,48vw,250px);height:clamp(150px,43vw,220px);border-radius:50%;display:block;background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--orb) 72%,white) 0%,var(--orb) 24%,color-mix(in srgb,var(--orb) 48%,transparent) 48%,transparent 74%);border:0;box-shadow:none;filter:blur(13px) saturate(1.45) drop-shadow(0 0 22px var(--orb));opacity:.9;transform:scale(1);}
+.second-cu-orb:before,.second-cu-orb:after{content:"";position:absolute;inset:8%;border-radius:48% 52% 58% 42%;background:radial-gradient(ellipse at 35% 40%,var(--orb) 0%,transparent 62%),radial-gradient(ellipse at 70% 58%,#fff9 0%,transparent 48%);filter:blur(17px);opacity:.72;transform:rotate(-18deg) scale(1.12);}
+.second-cu-orb:after{inset:18% -8%;opacity:.55;transform:rotate(24deg) scale(1.08);filter:blur(22px);}
 .second-cu-scene.shaking .second-cu-orb{animation:orbShake .11s linear infinite alternate}
 .second-cu-scene.spinning .second-cu-orb{animation:orbSpin .48s cubic-bezier(.4,0,.2,1) infinite}
 @keyframes orbShake{from{transform:translate(-3px,1px) rotate(-3deg)}to{transform:translate(3px,-1px) rotate(3deg)}}
@@ -85,8 +87,8 @@
 .second-cu-scene.fail .second-cu-orb{animation:secondFail .55s ease-out both}
 @keyframes secondSuccess{0%{transform:scale(1)}35%{transform:scale(1.5);filter:brightness(2.8)}100%{transform:scale(1.12);filter:brightness(1.3)}}
 @keyframes secondFail{0%{transform:scale(1)}35%{transform:scale(.82);filter:brightness(.5)}100%{transform:scale(1);filter:brightness(.85)}}
-.second-cu-scene.tier-gold .second-cu-orb{box-shadow:0 0 28px #fff0a0,0 0 70px #ffbd28,inset 0 0 24px #fff}
-.second-cu-scene.tier-rainbow .second-cu-orb{box-shadow:0 0 28px #fff,0 0 70px #ff4bd8,0 0 100px #55eaff,inset 0 0 24px #fff}
+.second-cu-scene.tier-gold .second-cu-orb{filter:blur(12px) saturate(1.7) drop-shadow(0 0 34px #ffbd28) drop-shadow(0 0 70px #fff0a0)}
+.second-cu-scene.tier-rainbow .second-cu-orb{filter:blur(11px) saturate(1.9) drop-shadow(0 0 34px #ff4bd8) drop-shadow(0 0 75px #55eaff)}
 .treasure-scene{position:absolute;inset:0;z-index:1;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#17616b 0%,#12333c 27%,#101a27 58%,#070a12 100%);}
 .treasure-scene:before{content:"";position:absolute;inset:-8%;z-index:0;background:radial-gradient(ellipse at 50% 42%,#54f7ee55 0%,transparent 34%),linear-gradient(180deg,#02071055 0%,transparent 32%,#02050bcc 100%),repeating-linear-gradient(112deg,transparent 0 34px,#b9faff0a 35px 37px,transparent 38px 74px);animation:caveBreath 5s ease-in-out infinite alternate}
 .treasure-scene:after{content:"";position:absolute;z-index:2;left:-8%;right:-8%;bottom:-10%;height:44%;background:linear-gradient(180deg,#15252d 0%,#0a111b 48%,#03060c 100%);clip-path:polygon(0 38%,12% 18%,22% 35%,35% 7%,49% 28%,62% 5%,76% 30%,88% 12%,100% 37%,100% 100%,0 100%);box-shadow:0 -12px 35px #000;}
@@ -300,8 +302,8 @@ function buildSecondCuScene(tier){
   const scene=document.createElement('div');scene.id='secondCuScene';scene.className='second-cu-scene';scene.style.setProperty('--orb',gemColor(tier));
   const particles=document.createElement('div');particles.className='second-cu-particles';scene.append(particles);
   const shade=document.createElement('div');shade.className='second-cu-shade';scene.append(shade);
-  const orb=document.createElement('div');orb.className='second-cu-orb';orb.textContent='保';scene.append(orb);
-  const label=document.createElement('div');label.className='second-cu-label';label.textContent='昇格なるか！？';scene.append(label);
+  // 保留マークと「昇格なるか！？」の文字は表示せず、発光する球体と演出だけを残す。
+  const orb=document.createElement('div');orb.className='second-cu-orb';scene.append(orb);
   $('eventDisplay').append(scene);return scene;
 }
 async function secondCuJudge(scene,oldTier,newTier,upgraded,finalDraw=false){
