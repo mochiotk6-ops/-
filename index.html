@@ -66,7 +66,7 @@
 .treasure-gem{position:absolute;z-index:3;width:clamp(40px,11vw,70px);height:clamp(48px,14vw,88px);background:linear-gradient(135deg,#ffffff,var(--gem) 30%,#15313d 88%);clip-path:polygon(25% 0,75% 0,100% 42%,50% 100%,0 42%);filter:drop-shadow(0 0 9px var(--gem)) drop-shadow(0 0 20px var(--gem));animation:gemGlow .9s ease-in-out infinite alternate;}
 @keyframes gemGlow{to{filter:brightness(1.8) drop-shadow(0 0 14px var(--gem));transform:scale(1.15)}}
 .treasure-light-shaft{position:absolute;z-index:1;top:-18%;left:34%;width:32%;height:78%;background:linear-gradient(180deg,#8fffff66,transparent 82%);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);filter:blur(14px);opacity:.65;animation:caveBreath 3s ease-in-out infinite alternate}.treasure-pickaxe{position:absolute;z-index:4;right:13%;top:8%;font-size:clamp(144px,40vw,224px);transform:rotate(-42deg);filter:drop-shadow(4px 7px 3px #000);transform-origin:60% 70%;}
-.treasure-scene{--treasure-zoom:1;transform:scale(var(--treasure-zoom));transform-origin:50% 50%;transition:transform .55s cubic-bezier(.18,.72,.22,1)}.treasure-scene.strike{animation:treasureZoom .57s cubic-bezier(.2,.7,.2,1) both}
+.treasure-scene{--treasure-zoom:1;transform:scale(var(--treasure-zoom));transform-origin:50% 50%;transition:transform .55s cubic-bezier(.18,.72,.22,1)}.treasure-scene.strike{will-change:transform}
 .treasure-scene.final-anticipation{animation:treasureFinalZoom 2s cubic-bezier(.18,.72,.22,1) forwards}
 @keyframes treasureFinalZoom{0%{transform:scale(var(--treasure-zoom,1))}100%{transform:scale(calc(var(--treasure-zoom,1) * 1.14))}}
 @keyframes treasureZoom{0%{transform:scale(var(--treasure-zoom,1))}32%{transform:scale(calc(var(--treasure-zoom,1) * 1.055))}68%{transform:scale(calc(var(--treasure-zoom,1) * 1.055))}100%{transform:scale(var(--treasure-zoom,1))}}
@@ -236,7 +236,15 @@ function buildTreasureScene(tier){
 async function treasureCutin(text,gold=false){const el=$('treasureCutin');el.className='treasure-cutin'+(gold?' gold':'');el.textContent=text;void el.offsetWidth;el.classList.add('show');await sleep(850);el.classList.remove('show');}
 async function treasureStrike(scene,tier,accumulateZoom=false){
   scene.style.setProperty('--gem',gemColor(tier));
-  if(accumulateZoom){const current=parseFloat(scene.style.getPropertyValue('--treasure-zoom'))||1;const next=Math.min(current*1.055,1.18);scene.style.setProperty('--treasure-zoom',next.toFixed(4));}
+  if(accumulateZoom){
+    // 各抽選でズーム量を積み上げ、ズームアウトせず拡大位置を次の抽選へ引き継ぐ。
+    const current=parseFloat(scene.style.getPropertyValue('--treasure-zoom'))||1;
+    const next=Math.min(current*1.055,1.18);
+    scene.classList.remove('strike','reveal');
+    void scene.offsetWidth;
+    scene.style.setProperty('--treasure-zoom',next.toFixed(4));
+    await sleep(570); // CSS transitionによるズームインが完了するまで待つ。
+  }
   scene.classList.remove('strike','reveal');void scene.offsetWidth;scene.classList.add('strike');flash();await sleep(570);scene.classList.remove('strike');
 }
 async function treasureReveal(scene,tier){scene.style.setProperty('--gem',gemColor(tier));scene.classList.add('reveal');await sleep(850);scene.classList.remove('reveal');}
