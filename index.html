@@ -286,12 +286,13 @@ async function treasureZoomTo(scene,next,duration=620){
   await sleep(duration+30);
 }
 async function treasureStrike(scene,tier,zoomFactor=1.055,zoomDuration=620,upgraded=false){
-  scene.style.setProperty('--gem',gemColor(tier));
   scene.classList.remove('strike','reveal','impact','impact-success','tier-gold','tier-rainbow');
-  if(tier===3)scene.classList.add('tier-gold');else if(tier===4)scene.classList.add('tier-rainbow');
-  // 振り上げ中は画面を動かさず、岩に当たる瞬間にだけズームと衝撃を発生させる。
+  // ツルハシを振り下ろしている間は、宝石を前の色のまま維持する。
   void scene.offsetWidth;scene.classList.add('strike');
   await sleep(340);
+  // 岩に当たった瞬間に抽選後の色へ切り替える。
+  scene.style.setProperty('--gem',gemColor(tier));
+  if(tier===3)scene.classList.add('tier-gold');else if(tier===4)scene.classList.add('tier-rainbow');
   scene.classList.add('impact');
   if(upgraded){scene.classList.add('impact-success');flash();}
   const current=parseFloat(scene.style.getPropertyValue('--treasure-zoom'))||1;
