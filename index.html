@@ -268,9 +268,9 @@ async function runChanceUp(m,tiers,startTier=0){
   const fill=$('cuPushTimerFill');fill.classList.remove('running');fill.style.transform='scaleX(1)';void fill.offsetWidth;fill.classList.add('running');
   await new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);button.removeEventListener('click',onClick);area.classList.remove('show');fill.classList.remove('running');fill.style.transform='scaleX(1)';resolve()};const onClick=()=>finish();button.addEventListener('click',onClick);const timer=setTimeout(finish,3000)});
   button.classList.remove('red');
-  if(pattern===4)await treasureCutin('こ、これは！！');
+  if(pattern===4)await treasureCutin('こ、これは！！',true);
   else if(pattern===5)await treasureCutin('こ、これは！！',true);
-  else await treasureCutin('お宝ザクザクだ！');
+  else await treasureCutin('こ、これは！！');
   setText('一気に掘り当てろ！','最後の発掘！');await treasureStrike(scene,tier);await treasureReveal(scene,tier);
   const finalTier=tiers[tier];m.className=`machine ${finalTier.cls}`;stars(finalTier.stars);updateGauge(4,tier);
   setText(`${finalTier.name}リーチ！！`,'トレジャーハンター終了！');await sleep(700);
