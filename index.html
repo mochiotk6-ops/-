@@ -285,8 +285,7 @@ async function runChanceUp(m,tiers,startTier=0){
   focusLines.classList.remove('active');
   const finalTier=tiers[tier];m.className=`machine ${finalTier.cls}`;stars(finalTier.stars);updateGauge(4,tier);
   setText(`${finalTier.name}リーチ！！`,'トレジャーハンター終了！');await sleep(700);
-  await closeDoor();
-  scene.remove();$('eventDisplay').classList.remove('cu-background','door-opening');
+  // 扉を閉じるタイミングは最終結果表示後にspin()側で制御する。
   return finalTier.hit;
 }
 async function spin(){
@@ -400,6 +399,13 @@ async function spin(){
   }
   else if(reach){m.className='machine lose';showDisplayMessage('ハズレ…');setText('ハズレ…','次こそは。');}
   else{m.className='machine';stars(1);setText('NEXT CHANCE','まだまだこれから。');}
+  // チャンスアップ後の扉閉鎖は、最終結果（特に「ハズレ…」）を見せてから次回転直前に行う。
+  if(enteredChanceUp){
+    await sleep(650);
+    await closeDoor();
+    const treasureScene=$('treasureScene');if(treasureScene)treasureScene.remove();
+    $('eventDisplay').classList.remove('cu-background','door-opening');
+  }
   // 先読みは最大3回転。途中でリーチが来た場合はその時点で終了。
   if(preReadRemaining>0){preReadRemaining--;if(reach||preReadRemaining===0)clearPreRead();}
   // 通常時にリーチでハズレた場合、次回転で10%のRUSH突入抽選を行う。
