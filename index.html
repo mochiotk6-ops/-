@@ -265,13 +265,12 @@ async function runChanceUp(m,tiers,startTier=0){
   for(let attempt=1;attempt<=3;attempt++){
     const current=tiers[tier];setText(`${current.name}の宝石を発掘中`,`CHANCE UP ${attempt}/4`);
     const previousTier=tier;let outcome='stay';let goldGuaranteed=false;
-    // 既存の昇格抽選率を維持。金確定1%、通常昇格率40/20/7%、飛び級5%、金到達後の虹30%。
-    if(tier<3&&Math.random()<.01){tier=3;outcome='gold';goldGuaranteed=true;}
-    else if(tier<3&&Math.random()<current.prob){
-      if((tier===0||tier===2)&&Math.random()<.05){tier=tier===0?2:3;outcome='jump';}
+    // 1〜3回目では金・虹へ昇格させない。青→紫、青→赤の飛び級、紫→赤のみ抽選する。
+    // 赤保留に到達した後は、4回目まで色を維持する。
+    if(tier<2&&Math.random()<current.prob){
+      if(tier===0&&Math.random()<.05){tier=2;outcome='jump';}
       else{tier++;outcome='upgrade';}
     }
-    if(previousTier<3&&tier===3&&Math.random()<.30){tier=4;outcome='rainbow';}
     // 抽選結果が決まった瞬間（ツルハシが岩に当たる瞬間）にズームを開始。
     await treasureStrike(scene,tier,1.055,620);
     const next=tiers[tier];updateGauge(attempt,tier);
