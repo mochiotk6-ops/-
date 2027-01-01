@@ -178,7 +178,7 @@ async function animateDoor(openRatio,duration,shake=true,redBackground=false){
   await Promise.all([a.finished,b.finished]);door.classList.remove('shaking');
 }
 async function showCuAnticipation(willOpen,redBackground){await animateDoor(willOpen?1:.28,5000,true,redBackground)}
-async function closeDoor(){
+async function closeDoor(clearTreasure=false){
   const door=$('eventDoor');door.classList.remove('fade-out');door.classList.remove('shaking');
   const panels=[$('doorLeft'),$('doorRight')];
   const animations=panels.map(panel=>panel.animate(
@@ -187,6 +187,14 @@ async function closeDoor(){
   ));
   await Promise.all(animations.map(a=>a.finished));
   panels.forEach(panel=>{panel.getAnimations().forEach(a=>a.cancel());panel.style.transform='translateX(0)'});
+  // 扉が閉じ切って背景を完全に覆った時点で、洞窟・ツルハシ等を先に撤去する。
+  // その後に扉自体をフェードアウトさせるため、扉が消える瞬間に背後の演出が残らない。
+  if(clearTreasure){
+    const scene=$('treasureScene');if(scene)scene.remove();
+    $('cuPushArea').classList.remove('show');
+    $('treasureFocusLines')?.classList.remove('active');
+    $('eventDisplay').classList.remove('door-opening','cu-background','red-background');
+  }
   door.classList.add('fade-out');await sleep(350);
   door.classList.remove('active','fade-out');$('eventDisplay').classList.remove('door-opening','cu-background','red-background');
 }
@@ -402,9 +410,7 @@ async function spin(){
   // チャンスアップ後の扉閉鎖は、最終結果（特に「ハズレ…」）を見せてから次回転直前に行う。
   if(enteredChanceUp){
     await sleep(650);
-    await closeDoor();
-    const treasureScene=$('treasureScene');if(treasureScene)treasureScene.remove();
-    $('eventDisplay').classList.remove('cu-background','door-opening');
+    await closeDoor(true);
   }
   // 先読みは最大3回転。途中でリーチが来た場合はその時点で終了。
   if(preReadRemaining>0){preReadRemaining--;if(reach||preReadRemaining===0)clearPreRead();}
